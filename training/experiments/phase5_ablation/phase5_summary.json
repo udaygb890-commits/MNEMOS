@@ -1,0 +1,473 @@
+{
+  "device": "cuda",
+  "seed": 42,
+  "eval_episodes": 20,
+  "door_runs": {
+    "ent_0.01": {
+      "run_name": "gru_door_ent01",
+      "model_kind": "gru",
+      "parameter_count": 250250,
+      "train_preset": "door_puzzle",
+      "entropy_coeff": 0.01,
+      "steps": 16384,
+      "elapsed_s": 41.269,
+      "checkpoint_path": "training\\experiments\\phase5_ablation\\weights\\gru_door_ent01.pt",
+      "checkpoint_bytes": 3018893,
+      "checkpoint_sha256": "ab5a421f4258c0e7ea10253ec7ca3e5836dd77946befc6583c0902317beabc2e",
+      "last_update": {
+        "update": 64,
+        "step": 16384,
+        "train_return_20": 9.7119,
+        "train_exit_20": 0.95,
+        "policy_loss": -0.017603,
+        "value_loss": 0.192173,
+        "entropy": 4.101959,
+        "approx_kl": 0.017488,
+        "grad_norm": 3.086564
+      },
+      "gpu_memory": {
+        "allocated_mb": 22.1,
+        "reserved_mb": 30.0,
+        "peak_allocated_mb": 24.9,
+        "peak_reserved_mb": 30.0
+      }
+    },
+    "ent_0.0005": {
+      "run_name": "gru_door_ent0005",
+      "model_kind": "gru",
+      "parameter_count": 250250,
+      "train_preset": "door_puzzle",
+      "entropy_coeff": 0.0005,
+      "steps": 20480,
+      "elapsed_s": 51.123,
+      "checkpoint_path": "training\\experiments\\phase5_ablation\\weights\\gru_door_ent0005.pt",
+      "checkpoint_bytes": 3019001,
+      "checkpoint_sha256": "57eb991503892c19d6a6892a8909092c866619884017632706019b3cd8e50190",
+      "last_update": {
+        "update": 80,
+        "step": 20480,
+        "train_return_20": 9.7991,
+        "train_exit_20": 0.95,
+        "policy_loss": -0.010373,
+        "value_loss": 0.249412,
+        "entropy": 3.976398,
+        "approx_kl": 0.017773,
+        "grad_norm": 3.46829
+      },
+      "gpu_memory": {
+        "allocated_mb": 23.0,
+        "reserved_mb": 32.0,
+        "peak_allocated_mb": 25.9,
+        "peak_reserved_mb": 32.0
+      }
+    }
+  },
+  "inference_comparison": {
+    "ent_0.01": {
+      "door_puzzle": {
+        "sampled": {
+          "preset": "door_puzzle",
+          "stochastic": true,
+          "episodes": 20,
+          "mean_return": 10.1027,
+          "exit_rate": 1.0,
+          "door_open_rate": 1.0,
+          "key_rate": 1.0,
+          "mean_steps": 25.8,
+          "mean_use_edges": 3.15,
+          "mean_use_logit_at_door": -0.6345,
+          "all_finite": true
+        },
+        "deterministic": {
+          "preset": "door_puzzle",
+          "stochastic": false,
+          "episodes": 20,
+          "mean_return": 6.412,
+          "exit_rate": 0.55,
+          "door_open_rate": 0.55,
+          "key_rate": 1.0,
+          "mean_steps": 38.2,
+          "mean_use_edges": 0.55,
+          "mean_use_logit_at_door": -0.5552,
+          "all_finite": true
+        }
+      },
+      "heldout_shifted_door": {
+        "sampled": {
+          "preset": "heldout_shifted_door",
+          "stochastic": true,
+          "episodes": 20,
+          "mean_return": 11.0544,
+          "exit_rate": 1.0,
+          "door_open_rate": 1.0,
+          "key_rate": 1.0,
+          "mean_steps": 31.45,
+          "mean_use_edges": 3.15,
+          "mean_use_logit_at_door": -0.6676,
+          "all_finite": true
+        },
+        "deterministic": {
+          "preset": "heldout_shifted_door",
+          "stochastic": false,
+          "episodes": 20,
+          "mean_return": 3.6002,
+          "exit_rate": 0.15,
+          "door_open_rate": 0.15,
+          "key_rate": 1.0,
+          "mean_steps": 58.6,
+          "mean_use_edges": 0.15,
+          "mean_use_logit_at_door": -0.5992,
+          "all_finite": true
+        }
+      },
+      "heldout_locked_key_door": {
+        "sampled": {
+          "preset": "heldout_locked_key_door",
+          "stochastic": true,
+          "episodes": 20,
+          "mean_return": 11.6169,
+          "exit_rate": 0.75,
+          "door_open_rate": 0.95,
+          "key_rate": 1.0,
+          "mean_steps": 42.05,
+          "mean_use_edges": 2.95,
+          "mean_use_logit_at_door": -1.0348,
+          "all_finite": true
+        },
+        "deterministic": {
+          "preset": "heldout_locked_key_door",
+          "stochastic": false,
+          "episodes": 20,
+          "mean_return": 3.7148,
+          "exit_rate": 0.0,
+          "door_open_rate": 0.0,
+          "key_rate": 0.95,
+          "mean_steps": 70.0,
+          "mean_use_edges": 0.0,
+          "mean_use_logit_at_door": -0.9422,
+          "all_finite": true
+        }
+      }
+    },
+    "ent_0.0005": {
+      "door_puzzle": {
+        "sampled": {
+          "preset": "door_puzzle",
+          "stochastic": true,
+          "episodes": 20,
+          "mean_return": 10.0807,
+          "exit_rate": 1.0,
+          "door_open_rate": 1.0,
+          "key_rate": 1.0,
+          "mean_steps": 24.05,
+          "mean_use_edges": 3.35,
+          "mean_use_logit_at_door": 0.0586,
+          "all_finite": true
+        },
+        "deterministic": {
+          "preset": "door_puzzle",
+          "stochastic": false,
+          "episodes": 20,
+          "mean_return": 10.1291,
+          "exit_rate": 1.0,
+          "door_open_rate": 1.0,
+          "key_rate": 1.0,
+          "mean_steps": 20.65,
+          "mean_use_edges": 1.7,
+          "mean_use_logit_at_door": -0.0015,
+          "all_finite": true
+        }
+      },
+      "heldout_shifted_door": {
+        "sampled": {
+          "preset": "heldout_shifted_door",
+          "stochastic": true,
+          "episodes": 20,
+          "mean_return": 10.6121,
+          "exit_rate": 0.95,
+          "door_open_rate": 1.0,
+          "key_rate": 1.0,
+          "mean_steps": 26.85,
+          "mean_use_edges": 2.8,
+          "mean_use_logit_at_door": 0.1246,
+          "all_finite": true
+        },
+        "deterministic": {
+          "preset": "heldout_shifted_door",
+          "stochastic": false,
+          "episodes": 20,
+          "mean_return": 10.1161,
+          "exit_rate": 0.9,
+          "door_open_rate": 0.9,
+          "key_rate": 1.0,
+          "mean_steps": 25.85,
+          "mean_use_edges": 1.75,
+          "mean_use_logit_at_door": 0.1907,
+          "all_finite": true
+        }
+      },
+      "heldout_locked_key_door": {
+        "sampled": {
+          "preset": "heldout_locked_key_door",
+          "stochastic": true,
+          "episodes": 20,
+          "mean_return": 11.4853,
+          "exit_rate": 0.9,
+          "door_open_rate": 0.95,
+          "key_rate": 0.95,
+          "mean_steps": 34.45,
+          "mean_use_edges": 3.45,
+          "mean_use_logit_at_door": 0.3385,
+          "all_finite": true
+        },
+        "deterministic": {
+          "preset": "heldout_locked_key_door",
+          "stochastic": false,
+          "episodes": 20,
+          "mean_return": 4.7969,
+          "exit_rate": 0.1,
+          "door_open_rate": 0.1,
+          "key_rate": 1.0,
+          "mean_steps": 65.1,
+          "mean_use_edges": 0.1,
+          "mean_use_logit_at_door": 0.4459,
+          "all_finite": true
+        }
+      }
+    }
+  },
+  "ablation_runs": {
+    "gru": {
+      "run_name": "ablation_gru_memory",
+      "model_kind": "gru",
+      "parameter_count": 250250,
+      "train_preset": "memory_branch_puzzle",
+      "entropy_coeff": 0.005,
+      "steps": 20480,
+      "elapsed_s": 50.768,
+      "checkpoint_path": "training\\experiments\\phase5_ablation\\weights\\ablation_gru_memory.pt",
+      "checkpoint_bytes": 3019163,
+      "checkpoint_sha256": "eccfdf7093190759b290af30eb91f6476289189baa7c4c479062e799e50388a4",
+      "last_update": {
+        "update": 80,
+        "step": 20480,
+        "train_return_20": 9.109,
+        "train_exit_20": 0.9,
+        "policy_loss": -0.019409,
+        "value_loss": 0.293674,
+        "entropy": 2.921325,
+        "approx_kl": 0.014504,
+        "grad_norm": 2.977901
+      },
+      "gpu_memory": {
+        "allocated_mb": 25.9,
+        "reserved_mb": 34.0,
+        "peak_allocated_mb": 28.8,
+        "peak_reserved_mb": 34.0
+      }
+    },
+    "memoryless": {
+      "run_name": "ablation_memoryless_mlp",
+      "model_kind": "memoryless",
+      "parameter_count": 249994,
+      "train_preset": "memory_branch_puzzle",
+      "entropy_coeff": 0.005,
+      "steps": 20480,
+      "elapsed_s": 51.41,
+      "checkpoint_path": "training\\experiments\\phase5_ablation\\weights\\ablation_memoryless_mlp.pt",
+      "checkpoint_bytes": 3016563,
+      "checkpoint_sha256": "77f034fed3da88661b08d24d2db2cc74b9237ab7eb433c9d8fddc2b580fc1b03",
+      "last_update": {
+        "update": 80,
+        "step": 20480,
+        "train_return_20": 3.9966,
+        "train_exit_20": 0.0,
+        "policy_loss": -0.011553,
+        "value_loss": 0.308445,
+        "entropy": 5.622144,
+        "approx_kl": 0.019699,
+        "grad_norm": 8.801108
+      },
+      "gpu_memory": {
+        "allocated_mb": 26.8,
+        "reserved_mb": 34.0,
+        "peak_allocated_mb": 29.7,
+        "peak_reserved_mb": 34.0
+      }
+    }
+  },
+  "ablation_results": {
+    "untrained_gru": {
+      "memory_branch_puzzle": {
+        "preset": "memory_branch_puzzle",
+        "stochastic": true,
+        "episodes": 20,
+        "mean_return": 1.133,
+        "exit_rate": 0.0,
+        "door_open_rate": 0.15,
+        "key_rate": 1.0,
+        "mean_steps": 44.0,
+        "mean_use_edges": 0.5,
+        "mean_use_logit_at_door": 0.1042,
+        "all_finite": true
+      },
+      "heldout_long_memory_branch": {
+        "preset": "heldout_long_memory_branch",
+        "stochastic": true,
+        "episodes": 20,
+        "mean_return": 0.5703,
+        "exit_rate": 0.0,
+        "door_open_rate": 0.0,
+        "key_rate": 1.0,
+        "mean_steps": 50.0,
+        "mean_use_edges": 0.0,
+        "mean_use_logit_at_door": null,
+        "all_finite": true
+      }
+    },
+    "untrained_memoryless": {
+      "memory_branch_puzzle": {
+        "preset": "memory_branch_puzzle",
+        "stochastic": true,
+        "episodes": 20,
+        "mean_return": 0.4641,
+        "exit_rate": 0.0,
+        "door_open_rate": 0.05,
+        "key_rate": 1.0,
+        "mean_steps": 44.0,
+        "mean_use_edges": 0.05,
+        "mean_use_logit_at_door": -0.1115,
+        "all_finite": true
+      },
+      "heldout_long_memory_branch": {
+        "preset": "heldout_long_memory_branch",
+        "stochastic": true,
+        "episodes": 20,
+        "mean_return": 0.2531,
+        "exit_rate": 0.0,
+        "door_open_rate": 0.0,
+        "key_rate": 1.0,
+        "mean_steps": 50.0,
+        "mean_use_edges": 0.0,
+        "mean_use_logit_at_door": null,
+        "all_finite": true
+      }
+    },
+    "trained_gru": {
+      "memory_branch_puzzle": {
+        "sampled": {
+          "preset": "memory_branch_puzzle",
+          "stochastic": true,
+          "episodes": 20,
+          "mean_return": 8.8905,
+          "exit_rate": 0.9,
+          "door_open_rate": 1.0,
+          "key_rate": 1.0,
+          "mean_steps": 25.65,
+          "mean_use_edges": 3.4,
+          "mean_use_logit_at_door": 0.9727,
+          "all_finite": true
+        },
+        "deterministic": {
+          "preset": "memory_branch_puzzle",
+          "stochastic": false,
+          "episodes": 20,
+          "mean_return": 1.2408,
+          "exit_rate": 0.0,
+          "door_open_rate": 0.0,
+          "key_rate": 1.0,
+          "mean_steps": 44.0,
+          "mean_use_edges": 0.0,
+          "mean_use_logit_at_door": 1.1356,
+          "all_finite": true
+        }
+      },
+      "heldout_long_memory_branch": {
+        "sampled": {
+          "preset": "heldout_long_memory_branch",
+          "stochastic": true,
+          "episodes": 20,
+          "mean_return": 9.9103,
+          "exit_rate": 0.9,
+          "door_open_rate": 1.0,
+          "key_rate": 1.0,
+          "mean_steps": 30.0,
+          "mean_use_edges": 2.45,
+          "mean_use_logit_at_door": 0.9589,
+          "all_finite": true
+        },
+        "deterministic": {
+          "preset": "heldout_long_memory_branch",
+          "stochastic": false,
+          "episodes": 20,
+          "mean_return": 2.1154,
+          "exit_rate": 0.0,
+          "door_open_rate": 0.0,
+          "key_rate": 1.0,
+          "mean_steps": 50.0,
+          "mean_use_edges": 0.0,
+          "mean_use_logit_at_door": 1.1575,
+          "all_finite": true
+        }
+      }
+    },
+    "trained_memoryless": {
+      "memory_branch_puzzle": {
+        "sampled": {
+          "preset": "memory_branch_puzzle",
+          "stochastic": true,
+          "episodes": 20,
+          "mean_return": 4.2318,
+          "exit_rate": 0.0,
+          "door_open_rate": 1.0,
+          "key_rate": 1.0,
+          "mean_steps": 44.0,
+          "mean_use_edges": 6.45,
+          "mean_use_logit_at_door": 0.4744,
+          "all_finite": true
+        },
+        "deterministic": {
+          "preset": "memory_branch_puzzle",
+          "stochastic": false,
+          "episodes": 20,
+          "mean_return": 1.8558,
+          "exit_rate": 0.0,
+          "door_open_rate": 0.0,
+          "key_rate": 1.0,
+          "mean_steps": 44.0,
+          "mean_use_edges": 0.0,
+          "mean_use_logit_at_door": 0.463,
+          "all_finite": true
+        }
+      },
+      "heldout_long_memory_branch": {
+        "sampled": {
+          "preset": "heldout_long_memory_branch",
+          "stochastic": true,
+          "episodes": 20,
+          "mean_return": 5.357,
+          "exit_rate": 0.0,
+          "door_open_rate": 1.0,
+          "key_rate": 1.0,
+          "mean_steps": 50.0,
+          "mean_use_edges": 6.8,
+          "mean_use_logit_at_door": 0.4827,
+          "all_finite": true
+        },
+        "deterministic": {
+          "preset": "heldout_long_memory_branch",
+          "stochastic": false,
+          "episodes": 20,
+          "mean_return": 3.0133,
+          "exit_rate": 0.0,
+          "door_open_rate": 0.0,
+          "key_rate": 1.0,
+          "mean_steps": 50.0,
+          "mean_use_edges": 0.0,
+          "mean_use_logit_at_door": 0.4774,
+          "all_finite": true
+        }
+      }
+    }
+  }
+}

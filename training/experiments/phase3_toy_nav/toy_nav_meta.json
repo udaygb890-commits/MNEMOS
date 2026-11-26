@@ -1,0 +1,20 @@
+{
+  "seed": 42,
+  "python": "3.13.18",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.5",
+  "cuda_available": true,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "git_commit": "3105726",
+  "git_dirty": true,
+  "contract_version": "1.0.0-draft",
+  "vizdoom": "1.3.3",
+  "gymnasium": "1.4.0",
+  "cuda_version": "12.8",
+  "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "gpu_vram_gb": 8.0,
+  "experiment": "toy_navigation_ppo",
+  "device": "cuda",
+  "total_steps": 16384,
+  "num_envs": 4
+}

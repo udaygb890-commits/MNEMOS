@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "python": "3.13.18",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.5",
+  "cuda_available": true,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "git_commit": "189c84b",
+  "git_dirty": true,
+  "contract_version": "1.0.0-draft",
+  "vizdoom": "1.3.3",
+  "gymnasium": "1.4.0",
+  "cuda_version": "12.8",
+  "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "gpu_vram_gb": 8.0,
+  "experiment": "ablation_gru_memory",
+  "model_kind": "gru",
+  "parameter_count": 250250,
+  "train_preset": "memory_branch_puzzle",
+  "entropy_coeff": 0.005,
+  "total_steps": 20480,
+  "device": "cuda"
+}
