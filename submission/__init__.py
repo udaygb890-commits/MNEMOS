@@ -1,0 +1,1 @@
+"""MNEMOS evaluation submission package."""
