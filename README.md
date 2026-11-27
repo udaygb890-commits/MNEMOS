@@ -86,3 +86,16 @@ One NVIDIA **RTX 3090 (24 GB)** shared between evaluation workers. Each agent ge
 - Change anything you want **during training**. Evaluation uses the **vanilla engine**, the
   official wrapper and **unseen maps**.
 - Create the repo during the hackathon. Libraries are fine; the core architecture and training must be yours.
+
+---
+
+## MNEMOS × KEYSTONE Integration Status
+
+This repository (**MNEMOS**) is integrated with peer repository **KEYSTONE-DOOM** (@ `f6465ba`, preserved unmodified) on the `main` branch. Selective engineering integration is documented in `INTEGRATION_REPORT.md` and `COMPONENT_COMPARISON.md`. Key decisions:
+
+- **Integrated:** JSON config serialization (`config_io.py`), Linux `/proc` hardware fallback, 1-CPU latency quantiles (`profiling.py`), bootstrap CI reporting (`reporting.py`), offline license audit (`license_audit.py`), release verification (`release_verify.py`), deterministic docgen (`docgen.py`), `*.pth.tar`/`.tar` Git LFS coverage (`.gitattributes`).
+- **Retained (MNEMOS):** `submission/` competition agent (`agent.py`, `model.py`, `preprocessing.py`, `config.py`), custom recurrent PPO (`training/ppo.py`), `weights_only=True` SHA-256 checkpoint integrity (`training/checkpoint.py`), deterministic seeding (`training/seed.py`).
+- **Rejected (KEYSTONE defects):** `EventMemory` (symmetry collapse), `KeyStoneNet` (zero-padding max-pool clamp), KEYSTONE `ppo.py` (`(T,N)` layout scrambling), `weights_only=False`, `17`-macro action controller, combat agent.py, `find_return_11.pth.tar` outside LFS.
+- **Isolated research only:** MiniWorld/MiniGrid/CleanRL (`training/external/`), non-violent combined prototype (`training/research_combined/`), zero combat weights in `submission/weights/`.
+
+**Validation:** `uv run --no-sync python validate.py --device cuda` → **PASSED** (525 steps, p50 3.2 ms, p99 5.7 ms, +177 MB GPU, init 2.0s). **35/35 tests** pass. **53/53 checkpoints** SHA-256 verified.

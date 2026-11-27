@@ -220,5 +220,8 @@ __marimo__/
 # ViZDoom runtime config written to the working directory
 _vizdoom.ini
 
+# External WAD downloads
+training/wads/
+
 # Local validator / scorer artifacts
 *.lmp

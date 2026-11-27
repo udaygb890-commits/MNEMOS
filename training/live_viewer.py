@@ -21,9 +21,12 @@ import ctypes
 import math
 import msvcrt
 import os
+import sys
 import time
+import traceback
 from dataclasses import dataclass
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import torch
@@ -41,6 +44,14 @@ from training.extended_runner import build_research_suite
 
 GV = vd.GameVariable
 SPEED_PRESETS: tuple[float, ...] = (0.25, 0.5, 1.0, 2.0, 4.0, 0.0)  # 0.0 = uncapped
+RESOLUTION_MAP: dict[str, vd.ScreenResolution] = {
+    "640x480": vd.ScreenResolution.RES_640X480,
+    "800x600": vd.ScreenResolution.RES_800X600,
+    "1024x768": vd.ScreenResolution.RES_1024X768,
+    "1280x720": vd.ScreenResolution.RES_1280X720,
+    "1600x900": vd.ScreenResolution.RES_1600X900,
+    "1920x1080": vd.ScreenResolution.RES_1920X1080,
+}
 
 
 @dataclass
@@ -81,6 +92,20 @@ class _WinKeyPoller:
         self._prev[vk] = down
         return down and not was
 
+    def _viewer_window_focused(self) -> bool:
+        if self._user32 is None:
+            return False
+        fg = self._user32.GetForegroundWindow()
+        if not fg:
+            return False
+        pid = ctypes.c_ulong()
+        self._user32.GetWindowThreadProcessId(fg, ctypes.byref(pid))
+        if int(pid.value) == os.getpid():
+            return True
+        buf = ctypes.create_unicode_buffer(256)
+        self._user32.GetWindowTextW(fg, buf, 256)
+        return "vizdoom" in buf.value.lower()
+
     def poll(self, ctrl: ViewerControlState) -> list[str]:
         events: list[str] = []
         # Check console keys first
@@ -108,7 +133,10 @@ class _WinKeyPoller:
                 ctrl.quit_requested = True
                 events.append("quit")
 
-        # Also check global Win32 virtual keys so ViZDoom window focus still works
+        # Poll Win32 virtual keys ONLY when ViZDoom / our process window is focused
+        # so typing in external windows cannot hijack or stop the episode.
+        if not self._viewer_window_focused():
+            return events
         vk_actions = (
             (0x20, "pause"),     # VK_SPACE
             (0x50, "pause"),     # P
@@ -150,31 +178,73 @@ class _WinKeyPoller:
         return events
 
 
-def _create_visible_game(wad_path: str, map_name: str, episode_ticks: int) -> tuple[vd.DoomGame, LevelGeometry | None, Sensors | None, object]:
+def _resolve_wad_path(wad_path: str | Path) -> Path:
+    alias = str(wad_path).strip().lower()
+    vzd_dir = Path(vd.__file__).resolve().parent
+    if alias in ("freedoom1", "freedoom1.wad"):
+        return vzd_dir / "freedoom1.wad"
+    if alias in ("freedoom2", "freedoom2.wad"):
+        return vzd_dir / "freedoom2.wad"
+    return Path(wad_path).resolve()
+
+
+def _create_visible_game(
+    wad_path: str,
+    map_name: str,
+    episode_ticks: int,
+    *,
+    resolution: vd.ScreenResolution = vd.ScreenResolution.RES_1280X720,
+    sound_enabled: bool = True,
+    nomonsters: bool = True,
+    realtime_async: bool = True,
+    ticrate: int = 35,
+) -> tuple[vd.DoomGame, LevelGeometry | None, Sensors | None, object]:
     resolved = str(Path(wad_path).resolve())
     minfo = load_mapinfo(resolved, map_name)
-    g = vd.DoomGame()
-    g.set_doom_game_path(IWAD)
-    g.set_doom_scenario_path(resolved)
-    g.set_doom_map(map_name)
-    g.set_doom_skill(SKILL)
-    g.set_mode(vd.Mode.PLAYER)
-    g.set_window_visible(True)
-    g.set_sound_enabled(False)
-    g.set_console_enabled(False)
-    g.set_screen_resolution(vd.ScreenResolution.RES_640X480)
-    g.set_screen_format(vd.ScreenFormat.RGB24)
-    g.set_depth_buffer_enabled(True)
-    g.set_render_hud(True)
-    g.set_render_crosshair(True)
-    g.set_render_weapon(False)
-    g.set_objects_info_enabled(True)
-    g.set_sectors_info_enabled(True)
-    g.set_available_buttons([getattr(vd.Button, b) for b in S.BUTTONS])
-    g.set_available_game_variables(GAME_VARIABLES)
-    g.set_episode_timeout(episode_ticks)
-    g.init()
-    return g, None, None, minfo
+    is_iwad = Path(resolved).name.lower() in ("freedoom2.wad", "freedoom1.wad", "doom1.wad", "doom2.wad", "doom.wad")
+
+    def _build_and_init(enable_sound: bool) -> vd.DoomGame:
+        g = vd.DoomGame()
+        g.set_doom_game_path(resolved if is_iwad else IWAD)
+        g.set_doom_scenario_path(resolved)
+        g.set_doom_map(map_name)
+        g.set_doom_skill(SKILL)
+        g.set_mode(vd.Mode.ASYNC_PLAYER if realtime_async else vd.Mode.PLAYER)
+        if realtime_async:
+            g.set_ticrate(max(1, int(ticrate)))
+        g.set_window_visible(True)
+        g.set_sound_enabled(enable_sound)
+        g.set_console_enabled(False)
+        g.set_screen_resolution(resolution)
+        g.set_screen_format(vd.ScreenFormat.RGB24)
+        g.set_depth_buffer_enabled(False)
+        g.set_render_hud(True)
+        g.set_render_minimal_hud(False)
+        g.set_render_crosshair(True)
+        g.set_render_weapon(False)
+        g.set_render_decals(True)
+        g.set_render_particles(True)
+        g.set_render_messages(True)
+        g.set_objects_info_enabled(True)
+        g.set_sectors_info_enabled(True)
+        if nomonsters:
+            g.add_game_args(f"+skill {SKILL} -nomonsters")
+        g.set_available_buttons([getattr(vd.Button, b) for b in S.BUTTONS])
+        g.set_available_game_variables(GAME_VARIABLES)
+        g.set_episode_timeout(max(0, int(episode_ticks)))
+        g.init()
+        return g
+
+    try:
+        game = _build_and_init(sound_enabled)
+    except Exception as exc:
+        if sound_enabled:
+            print(f"[Viewer Warning] Audio init failed ({exc}); retrying with sound disabled.", flush=True)
+            game = _build_and_init(False)
+        else:
+            traceback.print_exc()
+            raise
+    return game, None, None, minfo
 
 
 def _extract_obs(state, geo: LevelGeometry, sensors: Sensors, keys: KeyTracker, *, first: bool) -> dict:
@@ -206,8 +276,15 @@ def _extract_obs(state, geo: LevelGeometry, sensors: Sensors, keys: KeyTracker, 
 
 def run_live_viewer(
     *,
-    checkpoint_path: str | Path = "training/experiments/extended_vizdoom/checkpoints/latest.pt",
+    checkpoint_path: str | Path = "training/experiments/extended_vizdoom/checkpoints/step_0032896.pt",
     scenario_name: str = "dev_keycard_vault",
+    wad_path: str | Path | None = None,
+    map_name: str = "MAP01",
+    episode_ticks: int | None = None,
+    resolution: str = "1280x720",
+    sound_enabled: bool = True,
+    realtime_async: bool = True,
+    nomonsters: bool = True,
     device: str = "cuda",
     stochastic: bool = True,
     seed: int = 0,
@@ -216,10 +293,45 @@ def run_live_viewer(
     auto_exit: bool = False,
 ) -> dict[str, int | float | bool | str]:
     """Launch interactive live evaluation in the actual ViZDoom window."""
-    suite = build_research_suite()
-    scenario_names = list(suite.keys())
-    if scenario_name not in suite:
-        raise KeyError(f"unknown scenario {scenario_name!r}; expected one of {scenario_names}")
+    if resolution.lower() not in RESOLUTION_MAP:
+        raise ValueError(f"unsupported resolution {resolution!r}; expected one of {list(RESOLUTION_MAP.keys())}")
+    screen_res = RESOLUTION_MAP[resolution.lower()]
+
+    if wad_path is not None:
+        resolved_wad = _resolve_wad_path(wad_path)
+        if not resolved_wad.is_file():
+            raise FileNotFoundError(f"WAD file not found: {resolved_wad}")
+        sp_list = [
+            SimpleNamespace(
+                name=f"{resolved_wad.stem}:{map_name.upper()}",
+                wad_path=str(resolved_wad),
+                map_name=map_name.upper(),
+                episode_ticks=0 if episode_ticks is None else int(episode_ticks),
+                split="campaign",
+                category="official_wad",
+                description=f"Standard campaign {map_name.upper()} ({resolved_wad.name})",
+            )
+        ]
+        scenario_names = [sp_list[0].name]
+        idx = 0
+    else:
+        suite = build_research_suite()
+        scenario_names = list(suite.keys())
+        if scenario_name not in suite:
+            raise KeyError(f"unknown scenario {scenario_name!r}; expected one of {scenario_names}")
+        sp_list = [
+            SimpleNamespace(
+                name=suite[k].name,
+                wad_path=suite[k].wad_path,
+                map_name="MAP01",
+                episode_ticks=suite[k].episode_ticks if episode_ticks is None else int(episode_ticks),
+                split=suite[k].split,
+                category=suite[k].category,
+                description=suite[k].description,
+            )
+            for k in scenario_names
+        ]
+        idx = scenario_names.index(scenario_name)
 
     cfg = AgentConfig()
     model = DoomPolicyNetwork(cfg).to(device)
@@ -227,6 +339,13 @@ def run_live_viewer(
     model.eval()
     for p in model.parameters():
         p.requires_grad_(False)
+
+    # Warm up PyTorch/CUDA kernels before starting real-time ViZDoom playback
+    with torch.no_grad():
+        warmup_x = torch.zeros(cfg.sensor_input_dim, dtype=torch.float32, device=device)
+        model(warmup_x, None)
+        if str(device).startswith("cuda") and torch.cuda.is_available():
+            torch.cuda.synchronize()
 
     ctrl = ViewerControlState(
         speed_idx=max(0, min(len(SPEED_PRESETS) - 1, int(speed_idx))),
@@ -236,22 +355,36 @@ def run_live_viewer(
     gen = torch.Generator(device=device)
     gen.manual_seed(seed)
 
-    idx = scenario_names.index(scenario_name)
     total_steps = 0
     episodes_completed = 0
     exits_reached = 0
     last_episode_diag: dict[str, int | float | bool | str] = {}
 
+    def _target_ticrate() -> int:
+        return max(1, int(round(35 * ctrl.speed_multiplier))) if ctrl.speed_multiplier > 0.0 else 1000
+
     print("\n=== MNEMOS Live ViZDoom Visual Evaluator ===", flush=True)
     print(
         f"Checkpoint: {checkpoint_path} (verified, frozen eval only)\n"
-        "Controls: [SPACE/P] Pause/Resume | [+/-] Speed | [R] Restart | [N] Next Map | [M] Sample/Det | [Q/ESC] Quit",
+        f"Device: {device} | Mode: {'ASYNC 35 TPS' if realtime_async else 'SYNC'} | "
+        f"Resolution: {resolution} | Monsters: {'OFF (-nomonsters)' if nomonsters else 'ON'}\n"
+        "Controls (when ViZDoom or console focused): "
+        "[SPACE/P] Pause/Resume | [+/-] Speed | [R] Restart | [N] Next Map | [M] Sample/Det | [Q/ESC] Quit",
         flush=True,
     )
 
     while not ctrl.quit_requested:
-        sp = suite[scenario_names[idx]]
-        g, geo, sensors, minfo = _create_visible_game(sp.wad_path, "MAP01", sp.episode_ticks)
+        sp = sp_list[idx]
+        g, geo, sensors, minfo = _create_visible_game(
+            sp.wad_path,
+            sp.map_name,
+            sp.episode_ticks,
+            resolution=screen_res,
+            sound_enabled=sound_enabled,
+            nomonsters=nomonsters,
+            realtime_async=realtime_async,
+            ticrate=_target_ticrate(),
+        )
         keys = KeyTracker()
         print(f"\n[Viewer] Map: {sp.name} ({sp.split} / {sp.category}) - {sp.description}", flush=True)
 
@@ -260,6 +393,8 @@ def run_live_viewer(
                 g.set_seed(seed % (2**31))
                 g.new_episode()
                 state = g.get_state()
+                if state is None:
+                    raise RuntimeError("ViZDoom returned no initial game state after new_episode().")
                 if geo is None:
                     geo = LevelGeometry(state.sectors, minfo)
                     sensors = Sensors(geo)
@@ -267,6 +402,7 @@ def run_live_viewer(
                 obs = _extract_obs(state, geo, sensors, keys, first=True)
                 hidden: torch.Tensor | None = None
                 ctrl.restart_requested = False
+                engine_paused = False
                 ep_step = 0
                 use_presses = 0
                 use_rising_edges = 0
@@ -281,15 +417,25 @@ def run_live_viewer(
                 last_xy = (float(v0[_V[GV.POSITION_X]]), float(v0[_V[GV.POSITION_Y]]))
 
                 while not g.is_episode_finished():
+                    prev_speed_idx = ctrl.speed_idx
                     events = poller.poll(ctrl)
                     for ev in events:
                         print(f"  [Control] {ev}", flush=True)
                     if ctrl.quit_requested or ctrl.restart_requested or ctrl.next_map_requested:
                         break
 
+                    if realtime_async and ctrl.speed_idx != prev_speed_idx:
+                        g.set_ticrate(_target_ticrate())
+
                     if ctrl.paused:
+                        if realtime_async and not engine_paused:
+                            g.send_game_command("pause")
+                            engine_paused = True
                         time.sleep(0.05)
                         continue
+                    elif realtime_async and engine_paused:
+                        g.send_game_command("pause")
+                        engine_paused = False
 
                     x = preprocess_observation(obs, cfg, device)
                     with torch.no_grad():
@@ -312,12 +458,10 @@ def run_live_viewer(
                     ep_step += 1
                     total_steps += 1
 
-                    if max_steps is not None and total_steps >= max_steps:
-                        ctrl.quit_requested = True
-                        break
-
                     if not g.is_episode_finished():
                         st_now = g.get_state()
+                        if st_now is None:
+                            break
                         obs = _extract_obs(st_now, geo, sensors, keys, first=False)
                         v_now = np.asarray(st_now.game_variables, np.float64)
                         last_xy = (float(v_now[_V[GV.POSITION_X]]), float(v_now[_V[GV.POSITION_Y]]))
@@ -334,16 +478,20 @@ def run_live_viewer(
                                     door_bounces += 1
                             prev_openings = openings
 
-                    if total_steps % 25 == 0:
+                    if total_steps == 1 or total_steps % 25 == 0:
                         spd_str = f"{ctrl.speed_multiplier}x" if ctrl.speed_multiplier > 0 else "max"
                         print(
                             f"  step={ep_step:3d} tic={g.get_episode_time():4d} pos=({last_xy[0]:.0f},{last_xy[1]:.0f}) "
                             f"keys={int(np.sum(keys.held))} doors={len(opened_doors)} use_edges={use_rising_edges} "
-                            f"mode={'SAMP' if ctrl.stochastic else 'DET'} speed={spd_str}",
+                            f"cells={len(visited)} mode={'SAMP' if ctrl.stochastic else 'DET'} speed={spd_str}",
                             flush=True,
                         )
 
-                    if ctrl.speed_multiplier > 0.0:
+                    if max_steps is not None and total_steps >= max_steps:
+                        ctrl.quit_requested = True
+                        break
+
+                    if not realtime_async and ctrl.speed_multiplier > 0.0:
                         base_dt = S.FRAME_SKIP / 35.0
                         time.sleep(base_dt / ctrl.speed_multiplier)
 
@@ -366,6 +514,11 @@ def run_live_viewer(
                         "final_x": round(last_xy[0], 1),
                         "final_y": round(last_xy[1], 1),
                     }
+                    print(
+                        f"  [Viewer Stopped] steps={ep_step} tic={g.get_episode_time()} "
+                        f"doors={len(opened_doors)} cells={len(visited)} final=({last_xy[0]:.0f},{last_xy[1]:.0f})",
+                        flush=True,
+                    )
                     break
 
                 dead = g.is_player_dead()
@@ -400,8 +553,14 @@ def run_live_viewer(
                 if auto_exit:
                     ctrl.quit_requested = True
                     break
+        except Exception:
+            traceback.print_exc()
+            raise
         finally:
-            g.close()
+            try:
+                g.close()
+            except Exception:
+                traceback.print_exc()
 
         if ctrl.next_map_requested:
             ctrl.next_map_requested = False
@@ -420,9 +579,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="MNEMOS Live ViZDoom Window Visual Evaluator")
     parser.add_argument(
         "--checkpoint",
-        default="training/experiments/extended_vizdoom/checkpoints/latest.pt",
+        default="training/experiments/extended_vizdoom/checkpoints/step_0032896.pt",
     )
     parser.add_argument("--scenario", default="dev_keycard_vault")
+    parser.add_argument("--wad", default=None, help="Path to official/campaign WAD (e.g. freedoom2.wad)")
+    parser.add_argument("--map", default="MAP01", help="Map lump inside WAD (default: MAP01)")
+    parser.add_argument("--episode-ticks", type=int, default=None, help="Tick cap (0 = unlimited; default: 0 for --wad)")
+    parser.add_argument("--resolution", default="1280x720", choices=list(RESOLUTION_MAP.keys()))
+    parser.add_argument("--no-sound", action="store_true", help="Disable audio")
+    parser.add_argument("--no-async", action="store_true", help="Use synchronous PLAYER mode instead of real-time ASYNC_PLAYER")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--deterministic", action="store_true")
     parser.add_argument("--seed", type=int, default=0)
@@ -431,16 +596,29 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--auto-exit", action="store_true")
     args = parser.parse_args(argv)
 
-    run_live_viewer(
-        checkpoint_path=args.checkpoint,
-        scenario_name=args.scenario,
-        device=args.device,
-        stochastic=not args.deterministic,
-        seed=args.seed,
-        speed_idx=args.speed_idx,
-        max_steps=args.max_steps,
-        auto_exit=args.auto_exit,
-    )
+    try:
+        run_live_viewer(
+            checkpoint_path=args.checkpoint,
+            scenario_name=args.scenario,
+            wad_path=args.wad,
+            map_name=args.map,
+            episode_ticks=args.episode_ticks,
+            resolution=args.resolution,
+            sound_enabled=not args.no_sound,
+            realtime_async=not args.no_async,
+            device=args.device,
+            stochastic=not args.deterministic,
+            seed=args.seed,
+            speed_idx=args.speed_idx,
+            max_steps=args.max_steps,
+            auto_exit=args.auto_exit,
+        )
+    except KeyboardInterrupt:
+        print("\n[Viewer] Stopped by user (Ctrl+C).", flush=True)
+        return 0
+    except Exception:
+        traceback.print_exc()
+        return 1
     return 0
 
 
