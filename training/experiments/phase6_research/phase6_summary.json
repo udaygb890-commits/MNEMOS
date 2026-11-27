@@ -1,0 +1,3645 @@
+{
+  "metadata": {
+    "seed": 101,
+    "python": "3.13.18",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5",
+    "cuda_available": true,
+    "platform": "Windows-11-10.0.26200-SP0",
+    "git_commit": "87f2b7f",
+    "git_dirty": true,
+    "contract_version": "1.0.0-draft",
+    "vizdoom": "1.3.3",
+    "gymnasium": "1.4.0",
+    "cuda_version": "12.8",
+    "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU",
+    "gpu_vram_gb": 8.0,
+    "device": "cuda"
+  },
+  "task1_ablation": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "total_steps_per_run": 20480,
+    "eval_episodes_per_preset": 20,
+    "hyperparameters": {
+      "train_preset": "memory_branch_puzzle",
+      "num_envs": 4,
+      "rollout_steps": 64,
+      "seq_len": 16,
+      "batch_seqs": 8,
+      "learning_rate": 0.0015,
+      "ppo_epochs": 4,
+      "entropy_coeff": 0.005
+    },
+    "parameter_counts": {
+      "gru": 250250,
+      "memoryless": 249994
+    },
+    "aggregates": {
+      "gru": {
+        "elapsed_s": {
+          "n": 5,
+          "mean": 48.9662,
+          "std": 1.893,
+          "min": 46.758,
+          "max": 51.332,
+          "values": [
+            49.383,
+            46.758,
+            47.352,
+            51.332,
+            50.006
+          ]
+        },
+        "memory_branch_puzzle": {
+          "exit_rate": {
+            "n": 5,
+            "mean": 0.56,
+            "std": 0.2485,
+            "min": 0.3,
+            "max": 0.85,
+            "values": [
+              0.3,
+              0.85,
+              0.4,
+              0.45,
+              0.8
+            ]
+          },
+          "mean_return": {
+            "n": 5,
+            "mean": 7.7936,
+            "std": 1.0824,
+            "min": 6.3452,
+            "max": 8.9287,
+            "values": [
+              6.3452,
+              8.8172,
+              7.4283,
+              7.4486,
+              8.9287
+            ]
+          },
+          "door_open_rate": {
+            "n": 5,
+            "mean": 0.99,
+            "std": 0.0224,
+            "min": 0.95,
+            "max": 1.0,
+            "values": [
+              1.0,
+              1.0,
+              1.0,
+              0.95,
+              1.0
+            ]
+          },
+          "mean_steps": {
+            "n": 5,
+            "mean": 34.9,
+            "std": 4.5032,
+            "min": 28.35,
+            "max": 38.2,
+            "values": [
+              38.2,
+              28.35,
+              38.0,
+              37.95,
+              32.0
+            ]
+          },
+          "mean_use_edges": {
+            "n": 5,
+            "mean": 3.76,
+            "std": 0.5447,
+            "min": 2.95,
+            "max": 4.3,
+            "values": [
+              4.2,
+              2.95,
+              3.55,
+              3.8,
+              4.3
+            ]
+          },
+          "deterministic_exit_rate": {
+            "n": 5,
+            "mean": 0.42,
+            "std": 0.4396,
+            "min": 0.0,
+            "max": 0.9,
+            "values": [
+              0.0,
+              0.9,
+              0.0,
+              0.35,
+              0.85
+            ]
+          },
+          "deterministic_mean_return": {
+            "n": 5,
+            "mean": 5.4547,
+            "std": 3.7851,
+            "min": 1.6085,
+            "max": 9.4993,
+            "values": [
+              1.6085,
+              9.4275,
+              2.4545,
+              4.2835,
+              9.4993
+            ]
+          }
+        },
+        "heldout_long_memory_branch": {
+          "exit_rate": {
+            "n": 5,
+            "mean": 0.51,
+            "std": 0.3543,
+            "min": 0.1,
+            "max": 0.95,
+            "values": [
+              0.1,
+              0.95,
+              0.4,
+              0.3,
+              0.8
+            ]
+          },
+          "mean_return": {
+            "n": 5,
+            "mean": 8.4696,
+            "std": 1.8041,
+            "min": 5.6799,
+            "max": 10.1776,
+            "values": [
+              5.6799,
+              10.1776,
+              8.2641,
+              8.2622,
+              9.9643
+            ]
+          },
+          "door_open_rate": {
+            "n": 5,
+            "mean": 0.94,
+            "std": 0.0894,
+            "min": 0.8,
+            "max": 1.0,
+            "values": [
+              0.8,
+              1.0,
+              1.0,
+              0.9,
+              1.0
+            ]
+          },
+          "mean_steps": {
+            "n": 5,
+            "mean": 41.45,
+            "std": 7.3062,
+            "min": 32.75,
+            "max": 48.75,
+            "values": [
+              48.75,
+              32.75,
+              43.65,
+              47.35,
+              34.75
+            ]
+          },
+          "mean_use_edges": {
+            "n": 5,
+            "mean": 3.45,
+            "std": 0.4809,
+            "min": 2.65,
+            "max": 3.9,
+            "values": [
+              3.65,
+              3.4,
+              3.9,
+              2.65,
+              3.65
+            ]
+          },
+          "deterministic_exit_rate": {
+            "n": 5,
+            "mean": 0.32,
+            "std": 0.3818,
+            "min": 0.0,
+            "max": 0.85,
+            "values": [
+              0.0,
+              0.85,
+              0.1,
+              0.05,
+              0.6
+            ]
+          },
+          "deterministic_mean_return": {
+            "n": 5,
+            "mean": 5.6481,
+            "std": 3.1563,
+            "min": 2.7555,
+            "max": 10.1597,
+            "values": [
+              2.7555,
+              10.1597,
+              4.4341,
+              3.2578,
+              7.6332
+            ]
+          }
+        }
+      },
+      "memoryless": {
+        "elapsed_s": {
+          "n": 5,
+          "mean": 48.6608,
+          "std": 1.8718,
+          "min": 46.503,
+          "max": 51.044,
+          "values": [
+            47.915,
+            46.503,
+            47.699,
+            51.044,
+            50.143
+          ]
+        },
+        "memory_branch_puzzle": {
+          "exit_rate": {
+            "n": 5,
+            "mean": 0.28,
+            "std": 0.3616,
+            "min": 0.0,
+            "max": 0.7,
+            "values": [
+              0.65,
+              0.05,
+              0.0,
+              0.7,
+              0.0
+            ]
+          },
+          "mean_return": {
+            "n": 5,
+            "mean": 5.8354,
+            "std": 1.9255,
+            "min": 3.8465,
+            "max": 7.9085,
+            "values": [
+              7.9085,
+              4.8306,
+              3.8465,
+              7.8993,
+              4.6923
+            ]
+          },
+          "door_open_rate": {
+            "n": 5,
+            "mean": 0.95,
+            "std": 0.1118,
+            "min": 0.75,
+            "max": 1.0,
+            "values": [
+              1.0,
+              1.0,
+              0.75,
+              1.0,
+              1.0
+            ]
+          },
+          "mean_steps": {
+            "n": 5,
+            "mean": 39.57,
+            "std": 5.6547,
+            "min": 32.95,
+            "max": 44.0,
+            "values": [
+              32.95,
+              43.05,
+              44.0,
+              33.85,
+              44.0
+            ]
+          },
+          "mean_use_edges": {
+            "n": 5,
+            "mean": 4.81,
+            "std": 1.0928,
+            "min": 3.25,
+            "max": 6.2,
+            "values": [
+              3.25,
+              6.2,
+              4.35,
+              5.15,
+              5.1
+            ]
+          },
+          "deterministic_exit_rate": {
+            "n": 5,
+            "mean": 0.06,
+            "std": 0.0822,
+            "min": 0.0,
+            "max": 0.2,
+            "values": [
+              0.05,
+              0.2,
+              0.0,
+              0.0,
+              0.05
+            ]
+          },
+          "deterministic_mean_return": {
+            "n": 5,
+            "mean": 3.6566,
+            "std": 1.7825,
+            "min": 1.4007,
+            "max": 5.5858,
+            "values": [
+              2.2668,
+              4.018,
+              5.5858,
+              1.4007,
+              5.0115
+            ]
+          }
+        },
+        "heldout_long_memory_branch": {
+          "exit_rate": {
+            "n": 5,
+            "mean": 0.16,
+            "std": 0.1981,
+            "min": 0.0,
+            "max": 0.5,
+            "values": [
+              0.15,
+              0.1,
+              0.05,
+              0.5,
+              0.0
+            ]
+          },
+          "mean_return": {
+            "n": 5,
+            "mean": 5.911,
+            "std": 1.2929,
+            "min": 4.6304,
+            "max": 7.873,
+            "values": [
+              6.104,
+              6.0976,
+              4.8502,
+              7.873,
+              4.6304
+            ]
+          },
+          "door_open_rate": {
+            "n": 5,
+            "mean": 0.86,
+            "std": 0.1294,
+            "min": 0.7,
+            "max": 1.0,
+            "values": [
+              0.9,
+              1.0,
+              0.75,
+              0.95,
+              0.7
+            ]
+          },
+          "mean_steps": {
+            "n": 5,
+            "mean": 47.5,
+            "std": 3.1281,
+            "min": 42.35,
+            "max": 50.0,
+            "values": [
+              46.85,
+              48.65,
+              49.65,
+              42.35,
+              50.0
+            ]
+          },
+          "mean_use_edges": {
+            "n": 5,
+            "mean": 4.29,
+            "std": 1.0359,
+            "min": 2.8,
+            "max": 5.4,
+            "values": [
+              4.5,
+              5.4,
+              3.75,
+              5.0,
+              2.8
+            ]
+          },
+          "deterministic_exit_rate": {
+            "n": 5,
+            "mean": 0.01,
+            "std": 0.0224,
+            "min": 0.0,
+            "max": 0.05,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.05
+            ]
+          },
+          "deterministic_mean_return": {
+            "n": 5,
+            "mean": 4.3064,
+            "std": 1.5399,
+            "min": 2.4291,
+            "max": 5.9511,
+            "values": [
+              2.9836,
+              4.6992,
+              5.4692,
+              2.4291,
+              5.9511
+            ]
+          }
+        }
+      }
+    },
+    "untrained_aggregates": {
+      "gru": {
+        "memory_branch_puzzle": {
+          "exit_rate": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_return": {
+            "n": 5,
+            "mean": 0.9749,
+            "std": 0.4767,
+            "min": 0.4562,
+            "max": 1.5296,
+            "values": [
+              0.4562,
+              1.5296,
+              0.4974,
+              1.1371,
+              1.2543
+            ]
+          },
+          "door_open_rate": {
+            "n": 5,
+            "mean": 0.11,
+            "std": 0.0652,
+            "min": 0.05,
+            "max": 0.2,
+            "values": [
+              0.05,
+              0.2,
+              0.05,
+              0.1,
+              0.15
+            ]
+          }
+        },
+        "heldout_long_memory_branch": {
+          "exit_rate": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_return": {
+            "n": 5,
+            "mean": 0.6661,
+            "std": 0.3436,
+            "min": 0.2662,
+            "max": 1.0336,
+            "values": [
+              0.2662,
+              1.0336,
+              0.349,
+              0.9292,
+              0.7525
+            ]
+          },
+          "door_open_rate": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "memoryless": {
+        "memory_branch_puzzle": {
+          "exit_rate": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_return": {
+            "n": 5,
+            "mean": 0.9411,
+            "std": 0.2254,
+            "min": 0.5728,
+            "max": 1.1288,
+            "values": [
+              0.9038,
+              0.9904,
+              1.1288,
+              0.5728,
+              1.1099
+            ]
+          },
+          "door_open_rate": {
+            "n": 5,
+            "mean": 0.14,
+            "std": 0.0224,
+            "min": 0.1,
+            "max": 0.15,
+            "values": [
+              0.15,
+              0.15,
+              0.15,
+              0.1,
+              0.15
+            ]
+          }
+        },
+        "heldout_long_memory_branch": {
+          "exit_rate": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "min": 0.0,
+            "max": 0.0,
+            "values": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_return": {
+            "n": 5,
+            "mean": 0.6566,
+            "std": 0.3088,
+            "min": 0.3092,
+            "max": 1.1129,
+            "values": [
+              0.3092,
+              0.7388,
+              1.1129,
+              0.4437,
+              0.6785
+            ]
+          },
+          "door_open_rate": {
+            "n": 5,
+            "mean": 0.01,
+            "std": 0.0224,
+            "min": 0.0,
+            "max": 0.05,
+            "values": [
+              0.0,
+              0.0,
+              0.05,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    },
+    "individual_runs": [
+      {
+        "run_name": "gru_seed101",
+        "model_kind": "gru",
+        "seed": 101,
+        "parameter_count": 250250,
+        "elapsed_s": 49.383,
+        "checkpoint_path": "training/experiments/phase6_research/ablation/weights/gru_seed101.pt",
+        "checkpoint_bytes": 3018731,
+        "checkpoint_sha256": "8ad6277e163de7364c138f77176e7ef5ef55a94a779e9e338d7ca062e240d3fa",
+        "last_update": {
+          "update": 80,
+          "step": 20480,
+          "train_return_20": 4.898,
+          "train_exit_20": 0.0,
+          "policy_loss": -0.014626,
+          "value_loss": 0.224356,
+          "entropy": 4.289362,
+          "approx_kl": 0.025484,
+          "grad_norm": 2.847037
+        },
+        "gpu_memory": {
+          "allocated_mb": 24.0,
+          "reserved_mb": 32.0,
+          "peak_allocated_mb": 26.8,
+          "peak_reserved_mb": 32.0
+        },
+        "eval": {
+          "memory_branch_puzzle": {
+            "sampled": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 6.3452,
+              "exit_rate": 0.3,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 38.2,
+              "mean_use_edges": 4.2,
+              "mean_use_logit_at_door": -0.8021,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 1.6085,
+              "exit_rate": 0.0,
+              "door_open_rate": 0.0,
+              "key_rate": 1.0,
+              "mean_steps": 44.0,
+              "mean_use_edges": 0.0,
+              "mean_use_logit_at_door": -1.1953,
+              "all_finite": true
+            }
+          },
+          "heldout_long_memory_branch": {
+            "sampled": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 5.6799,
+              "exit_rate": 0.1,
+              "door_open_rate": 0.8,
+              "key_rate": 1.0,
+              "mean_steps": 48.75,
+              "mean_use_edges": 3.65,
+              "mean_use_logit_at_door": -1.2018,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 2.7555,
+              "exit_rate": 0.0,
+              "door_open_rate": 0.0,
+              "key_rate": 1.0,
+              "mean_steps": 50.0,
+              "mean_use_edges": 0.0,
+              "mean_use_logit_at_door": -1.5461,
+              "all_finite": true
+            }
+          }
+        }
+      },
+      {
+        "run_name": "memoryless_seed101",
+        "model_kind": "memoryless",
+        "seed": 101,
+        "parameter_count": 249994,
+        "elapsed_s": 47.915,
+        "checkpoint_path": "training/experiments/phase6_research/ablation/weights/memoryless_seed101.pt",
+        "checkpoint_bytes": 3016229,
+        "checkpoint_sha256": "7072038f3ef57391340ce2004281969e9563f457e8250d9b2169820f3c9492a3",
+        "last_update": {
+          "update": 80,
+          "step": 20480,
+          "train_return_20": 6.8732,
+          "train_exit_20": 0.45,
+          "policy_loss": -0.000885,
+          "value_loss": 0.848375,
+          "entropy": 3.287672,
+          "approx_kl": 0.030238,
+          "grad_norm": 8.235417
+        },
+        "gpu_memory": {
+          "allocated_mb": 24.9,
+          "reserved_mb": 34.0,
+          "peak_allocated_mb": 27.8,
+          "peak_reserved_mb": 34.0
+        },
+        "eval": {
+          "memory_branch_puzzle": {
+            "sampled": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 7.9085,
+              "exit_rate": 0.65,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 32.95,
+              "mean_use_edges": 3.25,
+              "mean_use_logit_at_door": 0.5753,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 2.2668,
+              "exit_rate": 0.05,
+              "door_open_rate": 0.25,
+              "key_rate": 1.0,
+              "mean_steps": 43.8,
+              "mean_use_edges": 0.25,
+              "mean_use_logit_at_door": 0.5946,
+              "all_finite": true
+            }
+          },
+          "heldout_long_memory_branch": {
+            "sampled": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 6.104,
+              "exit_rate": 0.15,
+              "door_open_rate": 0.9,
+              "key_rate": 1.0,
+              "mean_steps": 46.85,
+              "mean_use_edges": 4.5,
+              "mean_use_logit_at_door": 0.5699,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 2.9836,
+              "exit_rate": 0.0,
+              "door_open_rate": 0.2,
+              "key_rate": 1.0,
+              "mean_steps": 50.0,
+              "mean_use_edges": 0.2,
+              "mean_use_logit_at_door": 0.5804,
+              "all_finite": true
+            }
+          }
+        }
+      },
+      {
+        "run_name": "gru_seed102",
+        "model_kind": "gru",
+        "seed": 102,
+        "parameter_count": 250250,
+        "elapsed_s": 46.758,
+        "checkpoint_path": "training/experiments/phase6_research/ablation/weights/gru_seed102.pt",
+        "checkpoint_bytes": 3018731,
+        "checkpoint_sha256": "5bb588180378b154376f7d90ffb0c284e6016d510140c1861dab0afa42300bea",
+        "last_update": {
+          "update": 80,
+          "step": 20480,
+          "train_return_20": 9.2859,
+          "train_exit_20": 0.95,
+          "policy_loss": -0.017581,
+          "value_loss": 0.591464,
+          "entropy": 3.967036,
+          "approx_kl": 0.043237,
+          "grad_norm": 2.905876
+        },
+        "gpu_memory": {
+          "allocated_mb": 24.9,
+          "reserved_mb": 32.0,
+          "peak_allocated_mb": 27.8,
+          "peak_reserved_mb": 34.0
+        },
+        "eval": {
+          "memory_branch_puzzle": {
+            "sampled": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 8.8172,
+              "exit_rate": 0.85,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 28.35,
+              "mean_use_edges": 2.95,
+              "mean_use_logit_at_door": -0.09,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 9.4275,
+              "exit_rate": 0.9,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 24.6,
+              "mean_use_edges": 1.0,
+              "mean_use_logit_at_door": 0.0353,
+              "all_finite": true
+            }
+          },
+          "heldout_long_memory_branch": {
+            "sampled": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 10.1776,
+              "exit_rate": 0.95,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 32.75,
+              "mean_use_edges": 3.4,
+              "mean_use_logit_at_door": -0.1327,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 10.1597,
+              "exit_rate": 0.85,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 30.3,
+              "mean_use_edges": 1.0,
+              "mean_use_logit_at_door": -0.0369,
+              "all_finite": true
+            }
+          }
+        }
+      },
+      {
+        "run_name": "memoryless_seed102",
+        "model_kind": "memoryless",
+        "seed": 102,
+        "parameter_count": 249994,
+        "elapsed_s": 46.503,
+        "checkpoint_path": "training/experiments/phase6_research/ablation/weights/memoryless_seed102.pt",
+        "checkpoint_bytes": 3016229,
+        "checkpoint_sha256": "0394f4dd981b9705f9118f1e3f0fd80e3a5c777926a429009cb8effc1f6d64d5",
+        "last_update": {
+          "update": 80,
+          "step": 20480,
+          "train_return_20": 5.9243,
+          "train_exit_20": 0.3,
+          "policy_loss": -0.007091,
+          "value_loss": 0.472298,
+          "entropy": 4.929383,
+          "approx_kl": 0.028735,
+          "grad_norm": 6.078984
+        },
+        "gpu_memory": {
+          "allocated_mb": 24.9,
+          "reserved_mb": 34.0,
+          "peak_allocated_mb": 27.8,
+          "peak_reserved_mb": 34.0
+        },
+        "eval": {
+          "memory_branch_puzzle": {
+            "sampled": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 4.8306,
+              "exit_rate": 0.05,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 43.05,
+              "mean_use_edges": 6.2,
+              "mean_use_logit_at_door": 0.0539,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 4.018,
+              "exit_rate": 0.2,
+              "door_open_rate": 0.25,
+              "key_rate": 1.0,
+              "mean_steps": 41.0,
+              "mean_use_edges": 0.25,
+              "mean_use_logit_at_door": -0.2849,
+              "all_finite": true
+            }
+          },
+          "heldout_long_memory_branch": {
+            "sampled": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 6.0976,
+              "exit_rate": 0.1,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 48.65,
+              "mean_use_edges": 5.4,
+              "mean_use_logit_at_door": 0.0553,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 4.6992,
+              "exit_rate": 0.0,
+              "door_open_rate": 0.3,
+              "key_rate": 1.0,
+              "mean_steps": 50.0,
+              "mean_use_edges": 0.3,
+              "mean_use_logit_at_door": null,
+              "all_finite": true
+            }
+          }
+        }
+      },
+      {
+        "run_name": "gru_seed103",
+        "model_kind": "gru",
+        "seed": 103,
+        "parameter_count": 250250,
+        "elapsed_s": 47.352,
+        "checkpoint_path": "training/experiments/phase6_research/ablation/weights/gru_seed103.pt",
+        "checkpoint_bytes": 3018731,
+        "checkpoint_sha256": "eb4f5b2ca0e113a96049f506fae5fdebaead3f2b0f81d3c2c77b7cf8d78f6b39",
+        "last_update": {
+          "update": 80,
+          "step": 20480,
+          "train_return_20": 7.3534,
+          "train_exit_20": 0.45,
+          "policy_loss": -0.010617,
+          "value_loss": 0.276192,
+          "entropy": 3.520277,
+          "approx_kl": 0.022853,
+          "grad_norm": 4.146854
+        },
+        "gpu_memory": {
+          "allocated_mb": 24.9,
+          "reserved_mb": 34.0,
+          "peak_allocated_mb": 27.8,
+          "peak_reserved_mb": 34.0
+        },
+        "eval": {
+          "memory_branch_puzzle": {
+            "sampled": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 7.4283,
+              "exit_rate": 0.4,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 38.0,
+              "mean_use_edges": 3.55,
+              "mean_use_logit_at_door": -0.3637,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 2.4545,
+              "exit_rate": 0.0,
+              "door_open_rate": 0.05,
+              "key_rate": 1.0,
+              "mean_steps": 44.0,
+              "mean_use_edges": 0.45,
+              "mean_use_logit_at_door": -0.4705,
+              "all_finite": true
+            }
+          },
+          "heldout_long_memory_branch": {
+            "sampled": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 8.2641,
+              "exit_rate": 0.4,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 43.65,
+              "mean_use_edges": 3.9,
+              "mean_use_logit_at_door": -0.3798,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 4.4341,
+              "exit_rate": 0.1,
+              "door_open_rate": 0.15,
+              "key_rate": 1.0,
+              "mean_steps": 47.7,
+              "mean_use_edges": 0.25,
+              "mean_use_logit_at_door": -0.4968,
+              "all_finite": true
+            }
+          }
+        }
+      },
+      {
+        "run_name": "memoryless_seed103",
+        "model_kind": "memoryless",
+        "seed": 103,
+        "parameter_count": 249994,
+        "elapsed_s": 47.699,
+        "checkpoint_path": "training/experiments/phase6_research/ablation/weights/memoryless_seed103.pt",
+        "checkpoint_bytes": 3016229,
+        "checkpoint_sha256": "95668286727744d4e78e50855d8c5612eee1b1858ccb33509ed2804bfde6d969",
+        "last_update": {
+          "update": 80,
+          "step": 20480,
+          "train_return_20": 4.2607,
+          "train_exit_20": 0.05,
+          "policy_loss": 0.000427,
+          "value_loss": 0.453784,
+          "entropy": 5.768024,
+          "approx_kl": 0.025364,
+          "grad_norm": 5.241819
+        },
+        "gpu_memory": {
+          "allocated_mb": 24.9,
+          "reserved_mb": 34.0,
+          "peak_allocated_mb": 27.8,
+          "peak_reserved_mb": 34.0
+        },
+        "eval": {
+          "memory_branch_puzzle": {
+            "sampled": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 3.8465,
+              "exit_rate": 0.0,
+              "door_open_rate": 0.75,
+              "key_rate": 1.0,
+              "mean_steps": 44.0,
+              "mean_use_edges": 4.35,
+              "mean_use_logit_at_door": 0.0366,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 5.5858,
+              "exit_rate": 0.0,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 44.0,
+              "mean_use_edges": 1.0,
+              "mean_use_logit_at_door": null,
+              "all_finite": true
+            }
+          },
+          "heldout_long_memory_branch": {
+            "sampled": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 4.8502,
+              "exit_rate": 0.05,
+              "door_open_rate": 0.75,
+              "key_rate": 1.0,
+              "mean_steps": 49.65,
+              "mean_use_edges": 3.75,
+              "mean_use_logit_at_door": 0.0276,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 5.4692,
+              "exit_rate": 0.0,
+              "door_open_rate": 0.8,
+              "key_rate": 1.0,
+              "mean_steps": 50.0,
+              "mean_use_edges": 0.8,
+              "mean_use_logit_at_door": null,
+              "all_finite": true
+            }
+          }
+        }
+      },
+      {
+        "run_name": "gru_seed104",
+        "model_kind": "gru",
+        "seed": 104,
+        "parameter_count": 250250,
+        "elapsed_s": 51.332,
+        "checkpoint_path": "training/experiments/phase6_research/ablation/weights/gru_seed104.pt",
+        "checkpoint_bytes": 3018731,
+        "checkpoint_sha256": "0b7947b6e4776d23103136dd99881172a737826fe22ba261d09f896730430b69",
+        "last_update": {
+          "update": 80,
+          "step": 20480,
+          "train_return_20": 8.3682,
+          "train_exit_20": 0.7,
+          "policy_loss": -0.005192,
+          "value_loss": 0.2719,
+          "entropy": 3.608839,
+          "approx_kl": 0.010709,
+          "grad_norm": 4.487802
+        },
+        "gpu_memory": {
+          "allocated_mb": 24.9,
+          "reserved_mb": 34.0,
+          "peak_allocated_mb": 27.8,
+          "peak_reserved_mb": 34.0
+        },
+        "eval": {
+          "memory_branch_puzzle": {
+            "sampled": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 7.4486,
+              "exit_rate": 0.45,
+              "door_open_rate": 0.95,
+              "key_rate": 1.0,
+              "mean_steps": 37.95,
+              "mean_use_edges": 3.8,
+              "mean_use_logit_at_door": 0.4775,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 4.2835,
+              "exit_rate": 0.35,
+              "door_open_rate": 0.35,
+              "key_rate": 1.0,
+              "mean_steps": 36.9,
+              "mean_use_edges": 0.75,
+              "mean_use_logit_at_door": 0.6185,
+              "all_finite": true
+            }
+          },
+          "heldout_long_memory_branch": {
+            "sampled": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 8.2622,
+              "exit_rate": 0.3,
+              "door_open_rate": 0.9,
+              "key_rate": 1.0,
+              "mean_steps": 47.35,
+              "mean_use_edges": 2.65,
+              "mean_use_logit_at_door": 0.6912,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 3.2578,
+              "exit_rate": 0.05,
+              "door_open_rate": 0.05,
+              "key_rate": 1.0,
+              "mean_steps": 48.85,
+              "mean_use_edges": 0.1,
+              "mean_use_logit_at_door": 0.7102,
+              "all_finite": true
+            }
+          }
+        }
+      },
+      {
+        "run_name": "memoryless_seed104",
+        "model_kind": "memoryless",
+        "seed": 104,
+        "parameter_count": 249994,
+        "elapsed_s": 51.044,
+        "checkpoint_path": "training/experiments/phase6_research/ablation/weights/memoryless_seed104.pt",
+        "checkpoint_bytes": 3016229,
+        "checkpoint_sha256": "85e2b2dc437a1eb9d269143bf377a168f7cc8106d0d9f21cfd55b20524c15f85",
+        "last_update": {
+          "update": 80,
+          "step": 20480,
+          "train_return_20": 8.3045,
+          "train_exit_20": 0.7,
+          "policy_loss": 0.019558,
+          "value_loss": 1.059457,
+          "entropy": 3.147963,
+          "approx_kl": 0.034781,
+          "grad_norm": 11.430945
+        },
+        "gpu_memory": {
+          "allocated_mb": 24.9,
+          "reserved_mb": 32.0,
+          "peak_allocated_mb": 27.8,
+          "peak_reserved_mb": 34.0
+        },
+        "eval": {
+          "memory_branch_puzzle": {
+            "sampled": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 7.8993,
+              "exit_rate": 0.7,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 33.85,
+              "mean_use_edges": 5.15,
+              "mean_use_logit_at_door": 0.1663,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 1.4007,
+              "exit_rate": 0.0,
+              "door_open_rate": 0.0,
+              "key_rate": 1.0,
+              "mean_steps": 44.0,
+              "mean_use_edges": 0.0,
+              "mean_use_logit_at_door": null,
+              "all_finite": true
+            }
+          },
+          "heldout_long_memory_branch": {
+            "sampled": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 7.873,
+              "exit_rate": 0.5,
+              "door_open_rate": 0.95,
+              "key_rate": 1.0,
+              "mean_steps": 42.35,
+              "mean_use_edges": 5.0,
+              "mean_use_logit_at_door": 0.1498,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 2.4291,
+              "exit_rate": 0.0,
+              "door_open_rate": 0.0,
+              "key_rate": 1.0,
+              "mean_steps": 50.0,
+              "mean_use_edges": 0.0,
+              "mean_use_logit_at_door": null,
+              "all_finite": true
+            }
+          }
+        }
+      },
+      {
+        "run_name": "gru_seed105",
+        "model_kind": "gru",
+        "seed": 105,
+        "parameter_count": 250250,
+        "elapsed_s": 50.006,
+        "checkpoint_path": "training/experiments/phase6_research/ablation/weights/gru_seed105.pt",
+        "checkpoint_bytes": 3018731,
+        "checkpoint_sha256": "950001f92f57eface5c2b78427753330ba2f3128e2cb4d6d02cc9714524f8095",
+        "last_update": {
+          "update": 80,
+          "step": 20480,
+          "train_return_20": 8.5012,
+          "train_exit_20": 0.7,
+          "policy_loss": -0.009063,
+          "value_loss": 0.409691,
+          "entropy": 3.993351,
+          "approx_kl": 0.010382,
+          "grad_norm": 4.25903
+        },
+        "gpu_memory": {
+          "allocated_mb": 24.9,
+          "reserved_mb": 34.0,
+          "peak_allocated_mb": 27.8,
+          "peak_reserved_mb": 34.0
+        },
+        "eval": {
+          "memory_branch_puzzle": {
+            "sampled": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 8.9287,
+              "exit_rate": 0.8,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 32.0,
+              "mean_use_edges": 4.3,
+              "mean_use_logit_at_door": 0.1312,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 9.4993,
+              "exit_rate": 0.85,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 28.05,
+              "mean_use_edges": 1.25,
+              "mean_use_logit_at_door": 0.1986,
+              "all_finite": true
+            }
+          },
+          "heldout_long_memory_branch": {
+            "sampled": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 9.9643,
+              "exit_rate": 0.8,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 34.75,
+              "mean_use_edges": 3.65,
+              "mean_use_logit_at_door": 0.1033,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 7.6332,
+              "exit_rate": 0.6,
+              "door_open_rate": 0.65,
+              "key_rate": 1.0,
+              "mean_steps": 35.5,
+              "mean_use_edges": 0.75,
+              "mean_use_logit_at_door": 0.5657,
+              "all_finite": true
+            }
+          }
+        }
+      },
+      {
+        "run_name": "memoryless_seed105",
+        "model_kind": "memoryless",
+        "seed": 105,
+        "parameter_count": 249994,
+        "elapsed_s": 50.143,
+        "checkpoint_path": "training/experiments/phase6_research/ablation/weights/memoryless_seed105.pt",
+        "checkpoint_bytes": 3016229,
+        "checkpoint_sha256": "12fd12cfa7ca9711ce8013d87d17c73641c08c16ab7d57757a03f50aa4e065a0",
+        "last_update": {
+          "update": 80,
+          "step": 20480,
+          "train_return_20": 3.9772,
+          "train_exit_20": 0.0,
+          "policy_loss": -0.015239,
+          "value_loss": 0.324488,
+          "entropy": 5.775945,
+          "approx_kl": 0.009234,
+          "grad_norm": 4.594521
+        },
+        "gpu_memory": {
+          "allocated_mb": 24.9,
+          "reserved_mb": 34.0,
+          "peak_allocated_mb": 27.8,
+          "peak_reserved_mb": 34.0
+        },
+        "eval": {
+          "memory_branch_puzzle": {
+            "sampled": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 4.6923,
+              "exit_rate": 0.0,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 44.0,
+              "mean_use_edges": 5.1,
+              "mean_use_logit_at_door": 0.1886,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "memory_branch_puzzle",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 5.0115,
+              "exit_rate": 0.05,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 43.3,
+              "mean_use_edges": 1.0,
+              "mean_use_logit_at_door": 0.1545,
+              "all_finite": true
+            }
+          },
+          "heldout_long_memory_branch": {
+            "sampled": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": true,
+              "episodes": 20,
+              "mean_return": 4.6304,
+              "exit_rate": 0.0,
+              "door_open_rate": 0.7,
+              "key_rate": 1.0,
+              "mean_steps": 50.0,
+              "mean_use_edges": 2.8,
+              "mean_use_logit_at_door": 0.2152,
+              "all_finite": true
+            },
+            "deterministic": {
+              "preset": "heldout_long_memory_branch",
+              "stochastic": false,
+              "episodes": 20,
+              "mean_return": 5.9511,
+              "exit_rate": 0.05,
+              "door_open_rate": 1.0,
+              "key_rate": 1.0,
+              "mean_steps": 49.25,
+              "mean_use_edges": 1.0,
+              "mean_use_logit_at_door": 0.1258,
+              "all_finite": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  "task2_symbol_recall": {
+    "config": {
+      "seed": 42,
+      "embed_dim": 32,
+      "gru_hidden_dim": 64,
+      "mlp_hidden_dim": 96,
+      "cue_len": 4,
+      "train_steps": 700,
+      "batch_size": 128,
+      "learning_rate": 0.003,
+      "weight_decay": 0.0005,
+      "train_min_delay": 2,
+      "train_max_delay": 16,
+      "train_distractor_prob": 0.6,
+      "eval_delays": [
+        2,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        32,
+        48,
+        64
+      ],
+      "eval_distractor_probs": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "eval_episodes": 256
+    },
+    "train_sequence_count": 972,
+    "heldout_sequence_count": 324,
+    "sample_heldout_sequences": [
+      [
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        5
+      ],
+      [
+        0,
+        0,
+        3,
+        2
+      ],
+      [
+        0,
+        0,
+        3,
+        3
+      ],
+      [
+        0,
+        0,
+        3,
+        4
+      ],
+      [
+        0,
+        0,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        5
+      ],
+      [
+        0,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        3
+      ],
+      [
+        0,
+        0,
+        5,
+        4
+      ],
+      [
+        0,
+        0,
+        5,
+        5
+      ]
+    ],
+    "models": {
+      "gru": {
+        "run_name": "symbol_recall_gru",
+        "model_kind": "gru",
+        "parameter_count": 20888,
+        "elapsed_s": 12.288,
+        "checkpoint_path": "training/experiments/phase6_research/symbol_recall/weights/symbol_recall_gru.pt",
+        "checkpoint_bytes": 267211,
+        "checkpoint_sha256": "6fc531245734fbdb5baeb6afa99904ae590e7dbfbbc24d42847c87055424fac1",
+        "last_metrics": {
+          "step": 700,
+          "delay": 5,
+          "loss": 0.00438,
+          "train_seq_acc": 1.0,
+          "train_symbol_acc": 1.0,
+          "grad_norm": 0.0053,
+          "wall_s": 12.288
+        },
+        "gpu_memory": {
+          "allocated_mb": 17.7,
+          "reserved_mb": 30.0,
+          "peak_allocated_mb": 26.0,
+          "peak_reserved_mb": 30.0
+        }
+      },
+      "memoryless": {
+        "run_name": "symbol_recall_memoryless",
+        "model_kind": "memoryless",
+        "parameter_count": 20760,
+        "elapsed_s": 4.873,
+        "checkpoint_path": "training/experiments/phase6_research/symbol_recall/weights/symbol_recall_memoryless.pt",
+        "checkpoint_bytes": 268625,
+        "checkpoint_sha256": "de952d6b0a2c4ef90597cf562886320e2dee10033d4f13482d6342ac14ce61eb",
+        "last_metrics": {
+          "step": 700,
+          "delay": 5,
+          "loss": 1.79243,
+          "train_seq_acc": 0.0,
+          "train_symbol_acc": 0.1777,
+          "grad_norm": 0.0395,
+          "wall_s": 4.873
+        },
+        "gpu_memory": {
+          "allocated_mb": 17.8,
+          "reserved_mb": 28.0,
+          "peak_allocated_mb": 21.9,
+          "peak_reserved_mb": 30.0
+        }
+      }
+    },
+    "retention_rows": [
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 2,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0064
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 4,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0058
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 8,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0061
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 12,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0062
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 16,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0068
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 20,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0061
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 24,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0064
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 32,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0064
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 48,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0076
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 64,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0072
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 2,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.006
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 4,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0062
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 8,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0058
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 12,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0059
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 16,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0065
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 20,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0066
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 24,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0068
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 32,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0072
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 48,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0068
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 64,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0093
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 2,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0068
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 4,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0057
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 8,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0058
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 12,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0069
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 16,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0065
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 20,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.007
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 24,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0073
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 32,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0071
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 48,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.008
+      },
+      {
+        "model_kind": "gru",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 64,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0095
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 2,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0046
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 4,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0044
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 8,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0043
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 12,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0042
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 16,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0046
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 20,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0044
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 24,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0047
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 32,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0044
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 48,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0049
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 64,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0056
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 2,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0047
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 4,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0044
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 8,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0044
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 12,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0044
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 16,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0044
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 20,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0045
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 24,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0046
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 32,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0049
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 48,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0049
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 64,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0058
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 2,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0046
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 4,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0045
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 8,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0043
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 12,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0045
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 16,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0047
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 20,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0047
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 24,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0047
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 32,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.005
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 48,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.0055
+      },
+      {
+        "model_kind": "gru",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 64,
+        "episodes": 256,
+        "seq_accuracy": 1.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 1.0,
+        "slot1_accuracy": 1.0,
+        "slot2_accuracy": 1.0,
+        "slot3_accuracy": 1.0,
+        "slot4_accuracy": 1.0,
+        "mean_nll": 0.006
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 2,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1357,
+        "slot1_accuracy": 0.1484,
+        "slot2_accuracy": 0.1016,
+        "slot3_accuracy": 0.1484,
+        "slot4_accuracy": 0.1445,
+        "mean_nll": 1.7951
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 4,
+        "episodes": 256,
+        "seq_accuracy": 0.0039,
+        "seq_se": 0.0039,
+        "symbol_accuracy": 0.1523,
+        "slot1_accuracy": 0.1797,
+        "slot2_accuracy": 0.1289,
+        "slot3_accuracy": 0.1602,
+        "slot4_accuracy": 0.1406,
+        "mean_nll": 1.7958
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 8,
+        "episodes": 256,
+        "seq_accuracy": 0.0078,
+        "seq_se": 0.0055,
+        "symbol_accuracy": 0.1504,
+        "slot1_accuracy": 0.1719,
+        "slot2_accuracy": 0.125,
+        "slot3_accuracy": 0.1523,
+        "slot4_accuracy": 0.1523,
+        "mean_nll": 1.7954
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 12,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1123,
+        "slot1_accuracy": 0.1094,
+        "slot2_accuracy": 0.0977,
+        "slot3_accuracy": 0.1289,
+        "slot4_accuracy": 0.1133,
+        "mean_nll": 1.797
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 16,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1211,
+        "slot1_accuracy": 0.1016,
+        "slot2_accuracy": 0.125,
+        "slot3_accuracy": 0.1484,
+        "slot4_accuracy": 0.1094,
+        "mean_nll": 1.7982
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 20,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1387,
+        "slot1_accuracy": 0.1523,
+        "slot2_accuracy": 0.1445,
+        "slot3_accuracy": 0.1211,
+        "slot4_accuracy": 0.1367,
+        "mean_nll": 1.7958
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 24,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1289,
+        "slot1_accuracy": 0.1211,
+        "slot2_accuracy": 0.0977,
+        "slot3_accuracy": 0.1484,
+        "slot4_accuracy": 0.1484,
+        "mean_nll": 1.7971
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 32,
+        "episodes": 256,
+        "seq_accuracy": 0.0039,
+        "seq_se": 0.0039,
+        "symbol_accuracy": 0.1387,
+        "slot1_accuracy": 0.1328,
+        "slot2_accuracy": 0.1406,
+        "slot3_accuracy": 0.1562,
+        "slot4_accuracy": 0.125,
+        "mean_nll": 1.7959
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 48,
+        "episodes": 256,
+        "seq_accuracy": 0.0039,
+        "seq_se": 0.0039,
+        "symbol_accuracy": 0.1436,
+        "slot1_accuracy": 0.1445,
+        "slot2_accuracy": 0.125,
+        "slot3_accuracy": 0.1914,
+        "slot4_accuracy": 0.1133,
+        "mean_nll": 1.7947
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.0,
+        "delay": 64,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1289,
+        "slot1_accuracy": 0.1289,
+        "slot2_accuracy": 0.1055,
+        "slot3_accuracy": 0.1367,
+        "slot4_accuracy": 0.1445,
+        "mean_nll": 1.7948
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 2,
+        "episodes": 256,
+        "seq_accuracy": 0.0039,
+        "seq_se": 0.0039,
+        "symbol_accuracy": 0.1357,
+        "slot1_accuracy": 0.1055,
+        "slot2_accuracy": 0.1445,
+        "slot3_accuracy": 0.125,
+        "slot4_accuracy": 0.168,
+        "mean_nll": 1.7969
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 4,
+        "episodes": 256,
+        "seq_accuracy": 0.0078,
+        "seq_se": 0.0055,
+        "symbol_accuracy": 0.1533,
+        "slot1_accuracy": 0.1406,
+        "slot2_accuracy": 0.1641,
+        "slot3_accuracy": 0.1836,
+        "slot4_accuracy": 0.125,
+        "mean_nll": 1.797
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 8,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1152,
+        "slot1_accuracy": 0.1016,
+        "slot2_accuracy": 0.1172,
+        "slot3_accuracy": 0.1211,
+        "slot4_accuracy": 0.1211,
+        "mean_nll": 1.7966
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 12,
+        "episodes": 256,
+        "seq_accuracy": 0.0039,
+        "seq_se": 0.0039,
+        "symbol_accuracy": 0.1611,
+        "slot1_accuracy": 0.1523,
+        "slot2_accuracy": 0.168,
+        "slot3_accuracy": 0.168,
+        "slot4_accuracy": 0.1562,
+        "mean_nll": 1.7947
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 16,
+        "episodes": 256,
+        "seq_accuracy": 0.0078,
+        "seq_se": 0.0055,
+        "symbol_accuracy": 0.1367,
+        "slot1_accuracy": 0.125,
+        "slot2_accuracy": 0.1055,
+        "slot3_accuracy": 0.1836,
+        "slot4_accuracy": 0.1328,
+        "mean_nll": 1.7956
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 20,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1445,
+        "slot1_accuracy": 0.1328,
+        "slot2_accuracy": 0.1211,
+        "slot3_accuracy": 0.1797,
+        "slot4_accuracy": 0.1445,
+        "mean_nll": 1.7951
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 24,
+        "episodes": 256,
+        "seq_accuracy": 0.0039,
+        "seq_se": 0.0039,
+        "symbol_accuracy": 0.1328,
+        "slot1_accuracy": 0.1406,
+        "slot2_accuracy": 0.1367,
+        "slot3_accuracy": 0.1133,
+        "slot4_accuracy": 0.1406,
+        "mean_nll": 1.7964
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 32,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.126,
+        "slot1_accuracy": 0.1055,
+        "slot2_accuracy": 0.0977,
+        "slot3_accuracy": 0.1641,
+        "slot4_accuracy": 0.1367,
+        "mean_nll": 1.798
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 48,
+        "episodes": 256,
+        "seq_accuracy": 0.0039,
+        "seq_se": 0.0039,
+        "symbol_accuracy": 0.124,
+        "slot1_accuracy": 0.0977,
+        "slot2_accuracy": 0.1133,
+        "slot3_accuracy": 0.1602,
+        "slot4_accuracy": 0.125,
+        "mean_nll": 1.7966
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 0.5,
+        "delay": 64,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1133,
+        "slot1_accuracy": 0.0781,
+        "slot2_accuracy": 0.0938,
+        "slot3_accuracy": 0.1641,
+        "slot4_accuracy": 0.1172,
+        "mean_nll": 1.7983
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 2,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1504,
+        "slot1_accuracy": 0.1602,
+        "slot2_accuracy": 0.1211,
+        "slot3_accuracy": 0.1523,
+        "slot4_accuracy": 0.168,
+        "mean_nll": 1.794
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 4,
+        "episodes": 256,
+        "seq_accuracy": 0.0039,
+        "seq_se": 0.0039,
+        "symbol_accuracy": 0.127,
+        "slot1_accuracy": 0.1094,
+        "slot2_accuracy": 0.1367,
+        "slot3_accuracy": 0.1523,
+        "slot4_accuracy": 0.1094,
+        "mean_nll": 1.7962
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 8,
+        "episodes": 256,
+        "seq_accuracy": 0.0039,
+        "seq_se": 0.0039,
+        "symbol_accuracy": 0.1455,
+        "slot1_accuracy": 0.1484,
+        "slot2_accuracy": 0.1289,
+        "slot3_accuracy": 0.1602,
+        "slot4_accuracy": 0.1445,
+        "mean_nll": 1.7943
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 12,
+        "episodes": 256,
+        "seq_accuracy": 0.0039,
+        "seq_se": 0.0039,
+        "symbol_accuracy": 0.1396,
+        "slot1_accuracy": 0.1172,
+        "slot2_accuracy": 0.1523,
+        "slot3_accuracy": 0.1562,
+        "slot4_accuracy": 0.1328,
+        "mean_nll": 1.7966
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 16,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1299,
+        "slot1_accuracy": 0.125,
+        "slot2_accuracy": 0.125,
+        "slot3_accuracy": 0.1445,
+        "slot4_accuracy": 0.125,
+        "mean_nll": 1.7963
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 20,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1445,
+        "slot1_accuracy": 0.1055,
+        "slot2_accuracy": 0.1484,
+        "slot3_accuracy": 0.1758,
+        "slot4_accuracy": 0.1484,
+        "mean_nll": 1.7948
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 24,
+        "episodes": 256,
+        "seq_accuracy": 0.0039,
+        "seq_se": 0.0039,
+        "symbol_accuracy": 0.1367,
+        "slot1_accuracy": 0.1172,
+        "slot2_accuracy": 0.1484,
+        "slot3_accuracy": 0.1406,
+        "slot4_accuracy": 0.1406,
+        "mean_nll": 1.7987
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 32,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1279,
+        "slot1_accuracy": 0.1406,
+        "slot2_accuracy": 0.1055,
+        "slot3_accuracy": 0.1367,
+        "slot4_accuracy": 0.1289,
+        "mean_nll": 1.7962
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 48,
+        "episodes": 256,
+        "seq_accuracy": 0.0039,
+        "seq_se": 0.0039,
+        "symbol_accuracy": 0.1436,
+        "slot1_accuracy": 0.125,
+        "slot2_accuracy": 0.1484,
+        "slot3_accuracy": 0.1328,
+        "slot4_accuracy": 0.168,
+        "mean_nll": 1.7939
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "heldout",
+        "distractor_prob": 1.0,
+        "delay": 64,
+        "episodes": 256,
+        "seq_accuracy": 0.0039,
+        "seq_se": 0.0039,
+        "symbol_accuracy": 0.1533,
+        "slot1_accuracy": 0.168,
+        "slot2_accuracy": 0.1445,
+        "slot3_accuracy": 0.1367,
+        "slot4_accuracy": 0.1641,
+        "mean_nll": 1.7946
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 2,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1621,
+        "slot1_accuracy": 0.1992,
+        "slot2_accuracy": 0.1367,
+        "slot3_accuracy": 0.1523,
+        "slot4_accuracy": 0.1602,
+        "mean_nll": 1.7913
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 4,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1729,
+        "slot1_accuracy": 0.207,
+        "slot2_accuracy": 0.1953,
+        "slot3_accuracy": 0.1289,
+        "slot4_accuracy": 0.1602,
+        "mean_nll": 1.7894
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 8,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.168,
+        "slot1_accuracy": 0.2305,
+        "slot2_accuracy": 0.1406,
+        "slot3_accuracy": 0.1289,
+        "slot4_accuracy": 0.1719,
+        "mean_nll": 1.7912
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 12,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1807,
+        "slot1_accuracy": 0.1641,
+        "slot2_accuracy": 0.168,
+        "slot3_accuracy": 0.1719,
+        "slot4_accuracy": 0.2188,
+        "mean_nll": 1.7891
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 16,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.165,
+        "slot1_accuracy": 0.1523,
+        "slot2_accuracy": 0.2031,
+        "slot3_accuracy": 0.1445,
+        "slot4_accuracy": 0.1602,
+        "mean_nll": 1.793
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 20,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1787,
+        "slot1_accuracy": 0.1836,
+        "slot2_accuracy": 0.1484,
+        "slot3_accuracy": 0.2109,
+        "slot4_accuracy": 0.1719,
+        "mean_nll": 1.7904
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 24,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1758,
+        "slot1_accuracy": 0.1562,
+        "slot2_accuracy": 0.1758,
+        "slot3_accuracy": 0.1992,
+        "slot4_accuracy": 0.1719,
+        "mean_nll": 1.7917
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 32,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1641,
+        "slot1_accuracy": 0.1875,
+        "slot2_accuracy": 0.1406,
+        "slot3_accuracy": 0.1445,
+        "slot4_accuracy": 0.1836,
+        "mean_nll": 1.7905
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 48,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1963,
+        "slot1_accuracy": 0.1914,
+        "slot2_accuracy": 0.1758,
+        "slot3_accuracy": 0.2266,
+        "slot4_accuracy": 0.1914,
+        "mean_nll": 1.7899
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.0,
+        "delay": 64,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1699,
+        "slot1_accuracy": 0.1758,
+        "slot2_accuracy": 0.168,
+        "slot3_accuracy": 0.1562,
+        "slot4_accuracy": 0.1797,
+        "mean_nll": 1.7918
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 2,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1836,
+        "slot1_accuracy": 0.1484,
+        "slot2_accuracy": 0.2031,
+        "slot3_accuracy": 0.1836,
+        "slot4_accuracy": 0.1992,
+        "mean_nll": 1.7912
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 4,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1709,
+        "slot1_accuracy": 0.168,
+        "slot2_accuracy": 0.1797,
+        "slot3_accuracy": 0.1211,
+        "slot4_accuracy": 0.2148,
+        "mean_nll": 1.7906
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 8,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1719,
+        "slot1_accuracy": 0.1445,
+        "slot2_accuracy": 0.1992,
+        "slot3_accuracy": 0.1445,
+        "slot4_accuracy": 0.1992,
+        "mean_nll": 1.7913
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 12,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1709,
+        "slot1_accuracy": 0.2148,
+        "slot2_accuracy": 0.1797,
+        "slot3_accuracy": 0.1484,
+        "slot4_accuracy": 0.1406,
+        "mean_nll": 1.7904
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 16,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.167,
+        "slot1_accuracy": 0.1641,
+        "slot2_accuracy": 0.1719,
+        "slot3_accuracy": 0.1914,
+        "slot4_accuracy": 0.1406,
+        "mean_nll": 1.7919
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 20,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1709,
+        "slot1_accuracy": 0.168,
+        "slot2_accuracy": 0.1641,
+        "slot3_accuracy": 0.1562,
+        "slot4_accuracy": 0.1953,
+        "mean_nll": 1.791
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 24,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1621,
+        "slot1_accuracy": 0.1875,
+        "slot2_accuracy": 0.1758,
+        "slot3_accuracy": 0.1328,
+        "slot4_accuracy": 0.1523,
+        "mean_nll": 1.7919
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 32,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.167,
+        "slot1_accuracy": 0.1406,
+        "slot2_accuracy": 0.1641,
+        "slot3_accuracy": 0.1836,
+        "slot4_accuracy": 0.1797,
+        "mean_nll": 1.7945
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 48,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.167,
+        "slot1_accuracy": 0.1602,
+        "slot2_accuracy": 0.1836,
+        "slot3_accuracy": 0.1836,
+        "slot4_accuracy": 0.1406,
+        "mean_nll": 1.7921
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 0.5,
+        "delay": 64,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1582,
+        "slot1_accuracy": 0.1367,
+        "slot2_accuracy": 0.1719,
+        "slot3_accuracy": 0.1562,
+        "slot4_accuracy": 0.168,
+        "mean_nll": 1.7936
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 2,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1836,
+        "slot1_accuracy": 0.2227,
+        "slot2_accuracy": 0.1562,
+        "slot3_accuracy": 0.1797,
+        "slot4_accuracy": 0.1758,
+        "mean_nll": 1.7907
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 4,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1533,
+        "slot1_accuracy": 0.1289,
+        "slot2_accuracy": 0.1484,
+        "slot3_accuracy": 0.1719,
+        "slot4_accuracy": 0.1641,
+        "mean_nll": 1.792
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 8,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1719,
+        "slot1_accuracy": 0.1953,
+        "slot2_accuracy": 0.1875,
+        "slot3_accuracy": 0.1484,
+        "slot4_accuracy": 0.1562,
+        "mean_nll": 1.7928
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 12,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1631,
+        "slot1_accuracy": 0.168,
+        "slot2_accuracy": 0.1289,
+        "slot3_accuracy": 0.1484,
+        "slot4_accuracy": 0.207,
+        "mean_nll": 1.7918
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 16,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1914,
+        "slot1_accuracy": 0.1914,
+        "slot2_accuracy": 0.1953,
+        "slot3_accuracy": 0.1875,
+        "slot4_accuracy": 0.1914,
+        "mean_nll": 1.7909
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 20,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1846,
+        "slot1_accuracy": 0.1406,
+        "slot2_accuracy": 0.1875,
+        "slot3_accuracy": 0.2188,
+        "slot4_accuracy": 0.1914,
+        "mean_nll": 1.7917
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 24,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1836,
+        "slot1_accuracy": 0.1641,
+        "slot2_accuracy": 0.2188,
+        "slot3_accuracy": 0.1953,
+        "slot4_accuracy": 0.1562,
+        "mean_nll": 1.7909
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 32,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1748,
+        "slot1_accuracy": 0.1797,
+        "slot2_accuracy": 0.2148,
+        "slot3_accuracy": 0.1445,
+        "slot4_accuracy": 0.1602,
+        "mean_nll": 1.7921
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 48,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1807,
+        "slot1_accuracy": 0.1602,
+        "slot2_accuracy": 0.1602,
+        "slot3_accuracy": 0.168,
+        "slot4_accuracy": 0.2344,
+        "mean_nll": 1.7903
+      },
+      {
+        "model_kind": "memoryless",
+        "split": "train",
+        "distractor_prob": 1.0,
+        "delay": 64,
+        "episodes": 256,
+        "seq_accuracy": 0.0,
+        "seq_se": 0.0,
+        "symbol_accuracy": 0.1748,
+        "slot1_accuracy": 0.207,
+        "slot2_accuracy": 0.2148,
+        "slot3_accuracy": 0.1289,
+        "slot4_accuracy": 0.1484,
+        "mean_nll": 1.7904
+      }
+    ]
+  },
+  "task3_visualizations": {
+    "plots": {
+      "ablation_comparison": "training/experiments/phase6_research/plots/ablation_comparison.png",
+      "memory_retention_curve": "training/experiments/phase6_research/plots/memory_retention_curve.png",
+      "symbol_gru_heatmap": "training/experiments/phase6_research/plots/symbol_gru_heatmap.png",
+      "toy_puzzle_gru_heatmap": "training/experiments/phase6_research/plots/toy_puzzle_gru_heatmap.png"
+    },
+    "symbol_activation_summary": {
+      "seq_a": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "seq_b": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "pred_a": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "pred_b": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "correct_a": true,
+      "correct_b": true,
+      "delay": 16,
+      "mean_cue_delta": 4.8633,
+      "mean_distractor_delta": 0.683,
+      "mean_blank_delta": 0.2831,
+      "query_delta": 5.0994,
+      "final_l2_seq_separation": 8.8402
+    },
+    "toy_puzzle_activation_summary": {
+      "source_checkpoint": "training/experiments/phase6_research/ablation/weights/gru_seed102.pt",
+      "north_seed": 1000,
+      "north_steps": 18,
+      "north_exit_reached": true,
+      "north_cue_end_step": 4,
+      "north_door_open_step": 9,
+      "south_seed": 1002,
+      "south_steps": 18,
+      "south_exit_reached": true,
+      "south_cue_end_step": 5,
+      "south_door_open_step": 9,
+      "mean_l2_separation": 6.0213,
+      "max_l2_separation": 10.0894
+    }
+  },
+  "checkpoint_verification": {
+    "preserved_phase3_to_5": [
+      {
+        "path": "training/experiments/phase3_toy_nav/weights/agent.pt",
+        "bytes": 3016487,
+        "sha256": "c99f443df6b7d70b1a74eff16367c32cbf046a203f3277501c74219d75ffd206",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase4_noncombat_doom/weights/agent.pt",
+        "bytes": 3016487,
+        "sha256": "3c209d63b1fc1a01a95f8c89a483a07bffca5116f1bbe23b1abc00774eebd369",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase5_ablation/weights/ablation_gru_memory.pt",
+        "bytes": 3019163,
+        "sha256": "eccfdf7093190759b290af30eb91f6476289189baa7c4c479062e799e50388a4",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase5_ablation/weights/ablation_memoryless_mlp.pt",
+        "bytes": 3016563,
+        "sha256": "77f034fed3da88661b08d24d2db2cc74b9237ab7eb433c9d8fddc2b580fc1b03",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase5_ablation/weights/gru_door_ent0005.pt",
+        "bytes": 3019001,
+        "sha256": "57eb991503892c19d6a6892a8909092c866619884017632706019b3cd8e50190",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase5_ablation/weights/gru_door_ent01.pt",
+        "bytes": 3018893,
+        "sha256": "ab5a421f4258c0e7ea10253ec7ca3e5836dd77946befc6583c0902317beabc2e",
+        "verified": true
+      }
+    ],
+    "phase6_new": [
+      {
+        "path": "training/experiments/phase6_research/ablation/weights/gru_seed101.pt",
+        "bytes": 3018731,
+        "sha256": "8ad6277e163de7364c138f77176e7ef5ef55a94a779e9e338d7ca062e240d3fa",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase6_research/ablation/weights/gru_seed102.pt",
+        "bytes": 3018731,
+        "sha256": "5bb588180378b154376f7d90ffb0c284e6016d510140c1861dab0afa42300bea",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase6_research/ablation/weights/gru_seed103.pt",
+        "bytes": 3018731,
+        "sha256": "eb4f5b2ca0e113a96049f506fae5fdebaead3f2b0f81d3c2c77b7cf8d78f6b39",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase6_research/ablation/weights/gru_seed104.pt",
+        "bytes": 3018731,
+        "sha256": "0b7947b6e4776d23103136dd99881172a737826fe22ba261d09f896730430b69",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase6_research/ablation/weights/gru_seed105.pt",
+        "bytes": 3018731,
+        "sha256": "950001f92f57eface5c2b78427753330ba2f3128e2cb4d6d02cc9714524f8095",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase6_research/ablation/weights/memoryless_seed101.pt",
+        "bytes": 3016229,
+        "sha256": "7072038f3ef57391340ce2004281969e9563f457e8250d9b2169820f3c9492a3",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase6_research/ablation/weights/memoryless_seed102.pt",
+        "bytes": 3016229,
+        "sha256": "0394f4dd981b9705f9118f1e3f0fd80e3a5c777926a429009cb8effc1f6d64d5",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase6_research/ablation/weights/memoryless_seed103.pt",
+        "bytes": 3016229,
+        "sha256": "95668286727744d4e78e50855d8c5612eee1b1858ccb33509ed2804bfde6d969",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase6_research/ablation/weights/memoryless_seed104.pt",
+        "bytes": 3016229,
+        "sha256": "85e2b2dc437a1eb9d269143bf377a168f7cc8106d0d9f21cfd55b20524c15f85",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase6_research/ablation/weights/memoryless_seed105.pt",
+        "bytes": 3016229,
+        "sha256": "12fd12cfa7ca9711ce8013d87d17c73641c08c16ab7d57757a03f50aa4e065a0",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase6_research/symbol_recall/weights/symbol_recall_gru.pt",
+        "bytes": 267211,
+        "sha256": "6fc531245734fbdb5baeb6afa99904ae590e7dbfbbc24d42847c87055424fac1",
+        "verified": true
+      },
+      {
+        "path": "training/experiments/phase6_research/symbol_recall/weights/symbol_recall_memoryless.pt",
+        "bytes": 268625,
+        "sha256": "de952d6b0a2c4ef90597cf562886320e2dee10033d4f13482d6342ac14ce61eb",
+        "verified": true
+      }
+    ]
+  }
+}

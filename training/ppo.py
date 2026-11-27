@@ -19,11 +19,27 @@ class PPOTrainer:
         model: DoomPolicyNetwork,
         config: TrainingConfig,
         device: torch.device | str,
+        *,
+        active_action_indices: tuple[int, ...] | None = None,
+        target_kl: float | None = None,
+        dual_clip: float | None = None,
+        max_log_ratio: float | None = None,
     ) -> None:
         self.model = model
         self.config = config
         self.device = torch.device(device)
         self.optimizer = torch.optim.Adam(self.model.parameters(), lr=config.learning_rate)
+        self.target_kl = target_kl
+        self.dual_clip = dual_clip
+        self.max_log_ratio = float(max_log_ratio) if max_log_ratio is not None else None
+
+        mask = torch.ones(config.agent.num_actions, dtype=torch.float32, device=self.device)
+        if active_action_indices is not None:
+            mask.zero_()
+            for idx in active_action_indices:
+                mask[int(idx)] = 1.0
+        self._action_mask = mask.view(1, 1, -1)
+        self.last_update_diagnostics: dict[str, float] = {}
 
     @torch.no_grad()
     def act_step(
@@ -68,7 +84,12 @@ class PPOTrainer:
         entropies: list[float] = []
         approx_kls: list[float] = []
         grad_norms: list[float] = []
+        max_ratio_seen = 1.0
+        max_raw_log_ratio = 0.0
+        kl_early_stops = 0
 
+        mask_flat = self._action_mask.to(self.device)
+        stop_early = False
         for _ in range(cfg.ppo_epochs):
             for batch in buffer.iter_sequences(
                 seq_len, batch_seqs, generator=generator, device=self.device,
@@ -100,14 +121,46 @@ class PPOTrainer:
                 values = self.model.value_head(h_flat).reshape(t_len, b_sz)
 
                 dist = Bernoulli(logits=logits)
-                new_logp = dist.log_prob(act_seq).sum(dim=-1)
-                entropy = dist.entropy().sum(dim=-1)
+                new_logp = (dist.log_prob(act_seq) * mask_flat).sum(dim=-1)
+                entropy = (dist.entropy() * mask_flat).sum(dim=-1)
 
-                log_ratio = new_logp - old_logp_seq
+                raw_log_ratio = new_logp - old_logp_seq
+                log_ratio = (
+                    torch.clamp(raw_log_ratio, -self.max_log_ratio, self.max_log_ratio)
+                    if self.max_log_ratio is not None
+                    else raw_log_ratio
+                )
                 ratio = torch.exp(log_ratio)
+                with torch.no_grad():
+                    approx_kl = ((ratio - 1.0) - log_ratio).mean()
+                    max_ratio_seen = max(max_ratio_seen, float(ratio.max().detach().cpu()))
+                    max_raw_log_ratio = max(
+                        max_raw_log_ratio,
+                        float(raw_log_ratio.abs().max().detach().cpu()),
+                    )
+
+                if self.target_kl is not None and float(approx_kl.detach().cpu()) > self.target_kl:
+                    kl_early_stops += 1
+                    stop_early = True
+                    if not policy_losses:
+                        policy_losses.append(0.0)
+                        value_losses.append(0.0)
+                        entropies.append(float(entropy.mean().detach().cpu()))
+                        approx_kls.append(float(approx_kl.detach().cpu()))
+                        grad_norms.append(0.0)
+                    break
+
                 surr1 = ratio * adv_seq
                 surr2 = torch.clamp(ratio, 1.0 - cfg.ppo_clip, 1.0 + cfg.ppo_clip) * adv_seq
-                policy_loss = -torch.min(surr1, surr2).mean()
+                clip_obj = torch.min(surr1, surr2)
+                if self.dual_clip is not None:
+                    # Dual-clip PPO bounds unbounded negative-advantage ratio gradients (Ye et al.)
+                    clip_obj = torch.where(
+                        adv_seq < 0.0,
+                        torch.maximum(clip_obj, self.dual_clip * adv_seq),
+                        clip_obj,
+                    )
+                policy_loss = -clip_obj.mean()
                 value_loss = 0.5 * (values - ret_seq).pow(2).mean()
                 entropy_mean = entropy.mean()
 
@@ -126,18 +179,24 @@ class PPOTrainer:
                     raise FloatingPointError(f"non-finite gradient norm: {float(grad_norm)}")
                 self.optimizer.step()
 
-                with torch.no_grad():
-                    approx_kl = ((ratio - 1.0) - log_ratio).mean()
-
                 policy_losses.append(float(policy_loss.detach().cpu()))
                 value_losses.append(float(value_loss.detach().cpu()))
                 entropies.append(float(entropy_mean.detach().cpu()))
                 approx_kls.append(float(approx_kl.detach().cpu()))
                 grad_norms.append(float(grad_norm.detach().cpu()))
 
+            if stop_early:
+                break
+
         for p in self.model.parameters():
             if not torch.isfinite(p).all():
                 raise FloatingPointError("non-finite parameter detected after PPO step")
+
+        self.last_update_diagnostics = {
+            "kl_early_stops": float(kl_early_stops),
+            "max_ratio": float(max_ratio_seen),
+            "max_raw_log_ratio": float(max_raw_log_ratio),
+        }
 
         return {
             "policy_loss": sum(policy_losses) / len(policy_losses),

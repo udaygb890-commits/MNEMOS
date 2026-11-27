@@ -1,0 +1,44 @@
+{
+  "seed": 42,
+  "python": "3.13.18",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.5.5",
+  "cuda_available": true,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "git_commit": "87f2b7f",
+  "git_dirty": true,
+  "contract_version": "1.0.0-draft",
+  "vizdoom": "1.3.3",
+  "gymnasium": "1.4.0",
+  "cuda_version": "12.8",
+  "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU",
+  "gpu_vram_gb": 8.0,
+  "experiment": "extended_vizdoom_noncombat",
+  "device": "cuda",
+  "max_minutes": 24.0,
+  "total_steps_target": 32768,
+  "dev_curriculum": [
+    "familiar_door_puzzle",
+    "familiar_key_door_puzzle",
+    "dev_two_door_maze",
+    "dev_keycard_vault",
+    "dev_memory_corridor_north",
+    "dev_memory_corridor_south"
+  ],
+  "unfamiliar_eval_suite": [
+    "unseen_multi_room_detour",
+    "unseen_blue_key_backtrack",
+    "unseen_double_lock_sequence",
+    "unseen_memory_fork_north",
+    "unseen_memory_fork_south"
+  ],
+  "initialized_from": "training/experiments/phase4_noncombat_doom/weights/agent.pt",
+  "resumed_from": null,
+  "combat_actions_disabled": true,
+  "safety_limits": {
+    "max_gpu_temp_c": 88.0,
+    "max_ram_pct": 92.0,
+    "max_vram_mb": 7600.0,
+    "max_consecutive_errors": 3
+  }
+}

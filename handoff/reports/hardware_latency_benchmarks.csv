@@ -1,0 +1,8 @@
+context,device,cpu_pct_mean,gpu_util_mean,gpu_temp_max_c,p50_ms,p99_ms,first_or_init,vram_note
+validate_py_two_rooms_cuda,cuda,,,,3.2,5.2,2.9s init / 117ms 1st act,+177 MB whole GPU vs pre-run
+model_forward_1000iters_cpu_1thread,cpu(1-thread),,,,0.1666,0.5763,mean=0.2018ms p95=0.4108ms,0 MB VRAM (1.0 MB float32 params)
+model_forward_1000iters_cuda_sync,cuda,,,,0.838,2.3038,mean=0.9608ms p95=1.8913ms,kernel launch dominates batch=1
+extended_vizdoom_49k_train,cuda,20.4,24.3,65.0,5.128,12.069,2443.15s total wall,23.4 MB torch peak; 1402.8 MB RSS
+post_stabilization_32k_train,cuda,21.0,22.6,67.0,3.275,7.548,1367.03s total wall,22.8 MB torch peak; 1418.4 MB RSS
+spatial_research_48k_train,cuda,16.8,23.7,66.0,,,2782.25s total (1925.83s train),22.8 MB torch peak; 1416.4 MB RSS
+spatial_research_48k_train,cuda,16.8,23.7,66.0,,,2782.25s total (1925.83s train),22.8 MB torch peak; 1416.4 MB RSS

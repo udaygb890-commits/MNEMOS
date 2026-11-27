@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "global_step": 49152,
+  "update_idx": 384,
+  "episodes_total": 297,
+  "elapsed_s": 2442.0,
+  "best_dev_rate": 0.5,
+  "latest_checkpoint": "training/experiments/extended_vizdoom/checkpoints/latest.pt",
+  "latest_sha256": "3ef633e0b06bea4f3c206c3cfe9244738c12c572820ce7583b97de5c9bbf859d",
+  "consecutive_errors": 0,
+  "error_log": []
+}

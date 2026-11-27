@@ -1,0 +1,1256 @@
+{
+  "experiment": "miniworld_nonviolent_3d_ppo",
+  "non_violent_only": true,
+  "status": "completed",
+  "device": "cuda",
+  "seed": 42,
+  "total_env_steps": 32768,
+  "updates_completed": 64,
+  "train_elapsed_s": 86.54,
+  "eval_baseline_s": 56.69,
+  "eval_trained_s": 75.99,
+  "eval_restored_s": 0.0,
+  "total_wall_s": 237.21,
+  "steps_per_sec_train": 378.7,
+  "model": {
+    "architecture": "MiniWorldCNNGRU-v1",
+    "config": {
+      "obs_height": 60,
+      "obs_width": 80,
+      "obs_channels": 3,
+      "hidden_dim": 128,
+      "num_actions": 3,
+      "architecture": "MiniWorldCNNGRU-v1"
+    },
+    "parameter_count": 196996,
+    "parameter_bytes": 787984
+  },
+  "train_config": {
+    "seed": 42,
+    "num_envs": 8,
+    "rollout_steps": 64,
+    "num_updates": 64,
+    "seq_len": 16,
+    "batch_seqs": 8,
+    "ppo_epochs": 4,
+    "learning_rate": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "ppo_clip": 0.2,
+    "entropy_coeff": 0.02,
+    "value_loss_coeff": 0.5,
+    "max_grad_norm": 0.5,
+    "target_kl": 0.05,
+    "shaping_coeff": 0.15,
+    "wall_stall_penalty": 0.005,
+    "use_async_vec": true,
+    "eval_workers": 8,
+    "eval_episodes": 8,
+    "held_out_episodes": 8,
+    "max_train_seconds": 115.0
+  },
+  "train_env_roster": [
+    "MiniWorld-OneRoom-v0",
+    "MiniWorld-Hallway-v0",
+    "MiniWorld-TMazeLeft-v0",
+    "MiniWorld-TMazeLeft-v0",
+    "MiniWorld-OneRoom-v0",
+    "MiniWorld-TMazeLeft-v0",
+    "MiniWorld-Hallway-v0",
+    "MiniWorld-TMazeLeft-v0"
+  ],
+  "seen_eval_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007
+  ],
+  "held_out_eval_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007
+  ],
+  "compatibility": {
+    "runtime": {
+      "python": "3.13.18",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "torch": "2.11.0+cu128",
+      "cuda_available": true,
+      "gpu_name": "NVIDIA GeForce RTX 3070 Laptop GPU",
+      "pyglet": "1.5.31",
+      "gymnasium": "1.4.0",
+      "miniworld": "2.1.0"
+    },
+    "envs": [
+      {
+        "env_id": "MiniWorld-OneRoom-v0",
+        "obs_shape": [
+          60,
+          80,
+          3
+        ],
+        "obs_dtype": "uint8",
+        "action_space": "Discrete(3)",
+        "num_actions": 3,
+        "max_episode_steps": 180,
+        "reset_ms": 727.05,
+        "step_ms": 1.707,
+        "steps_per_sec": 585.9,
+        "deterministic_reset": true,
+        "warnings": []
+      },
+      {
+        "env_id": "MiniWorld-Hallway-v0",
+        "obs_shape": [
+          60,
+          80,
+          3
+        ],
+        "obs_dtype": "uint8",
+        "action_space": "Discrete(3)",
+        "num_actions": 3,
+        "max_episode_steps": 250,
+        "reset_ms": 205.85,
+        "step_ms": 1.852,
+        "steps_per_sec": 539.8,
+        "deterministic_reset": true,
+        "warnings": []
+      },
+      {
+        "env_id": "MiniWorld-TMazeLeft-v0",
+        "obs_shape": [
+          60,
+          80,
+          3
+        ],
+        "obs_dtype": "uint8",
+        "action_space": "Discrete(3)",
+        "num_actions": 3,
+        "max_episode_steps": 280,
+        "reset_ms": 249.13,
+        "step_ms": 1.735,
+        "steps_per_sec": 576.3,
+        "deterministic_reset": true,
+        "warnings": [
+          "UserWarning: \u001b[33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.\u001b[0m"
+        ]
+      },
+      {
+        "env_id": "MiniWorld-TMaze-v0",
+        "obs_shape": [
+          60,
+          80,
+          3
+        ],
+        "obs_dtype": "uint8",
+        "action_space": "Discrete(3)",
+        "num_actions": 3,
+        "max_episode_steps": 280,
+        "reset_ms": 287.74,
+        "step_ms": 2.058,
+        "steps_per_sec": 485.9,
+        "deterministic_reset": true,
+        "warnings": [
+          "UserWarning: \u001b[33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.\u001b[0m"
+        ]
+      },
+      {
+        "env_id": "MiniWorld-FourRooms-v0",
+        "obs_shape": [
+          60,
+          80,
+          3
+        ],
+        "obs_dtype": "uint8",
+        "action_space": "Discrete(3)",
+        "num_actions": 3,
+        "max_episode_steps": 250,
+        "reset_ms": 263.28,
+        "step_ms": 2.203,
+        "steps_per_sec": 454.0,
+        "deterministic_reset": true,
+        "warnings": []
+      },
+      {
+        "env_id": "MiniWorld-MazeS3-v0",
+        "obs_shape": [
+          60,
+          80,
+          3
+        ],
+        "obs_dtype": "uint8",
+        "action_space": "Discrete(3)",
+        "num_actions": 3,
+        "max_episode_steps": 216,
+        "reset_ms": 745.14,
+        "step_ms": 2.561,
+        "steps_per_sec": 390.4,
+        "deterministic_reset": true,
+        "warnings": []
+      }
+    ],
+    "warnings": [
+      {
+        "env_id": "MiniWorld-TMazeLeft-v0",
+        "category": "UserWarning",
+        "message": "\u001b[33mWARN: The infos returned by `step` and the following `step` share an object, therefore, modifying one will modify the other. Environments should return new info data on every call as users commonly keep the data returned to them.\u001b[0m"
+      }
+    ],
+    "tensor_benchmarks": {
+      "cpu": {
+        "infer_batch8_ms": 2.335,
+        "seq_32x16_fwd_bwd_ms": 147.423
+      },
+      "cuda": {
+        "infer_batch8_ms": 1.629,
+        "seq_32x16_fwd_bwd_ms": 47.592
+      }
+    },
+    "cpu_cuda_max_abs_diff": 0.00013859570026397705
+  },
+  "evaluations": {
+    "baseline": {
+      "seen_deterministic": {
+        "MiniWorld-OneRoom-v0": {
+          "episodes": 8,
+          "mean_return": 0.1249,
+          "success_rate": 0.125,
+          "mean_steps": 157.62,
+          "all_finite": true
+        },
+        "MiniWorld-Hallway-v0": {
+          "episodes": 8,
+          "mean_return": 0.0,
+          "success_rate": 0.0,
+          "mean_steps": 250.0,
+          "all_finite": true
+        },
+        "MiniWorld-TMazeLeft-v0": {
+          "episodes": 8,
+          "mean_return": 0.0,
+          "success_rate": 0.0,
+          "mean_steps": 280.0,
+          "all_finite": true
+        }
+      },
+      "seen_sampled": {
+        "MiniWorld-OneRoom-v0": {
+          "episodes": 8,
+          "mean_return": 0.1249,
+          "success_rate": 0.125,
+          "mean_steps": 157.62,
+          "all_finite": true
+        },
+        "MiniWorld-Hallway-v0": {
+          "episodes": 8,
+          "mean_return": 0.2329,
+          "success_rate": 0.25,
+          "mean_steps": 208.88,
+          "all_finite": true
+        },
+        "MiniWorld-TMazeLeft-v0": {
+          "episodes": 8,
+          "mean_return": 0.0,
+          "success_rate": 0.0,
+          "mean_steps": 280.0,
+          "all_finite": true
+        }
+      },
+      "held_out_deterministic": {
+        "MiniWorld-TMaze-v0": {
+          "episodes": 8,
+          "mean_return": 0.0,
+          "success_rate": 0.0,
+          "mean_steps": 280.0,
+          "all_finite": true
+        },
+        "MiniWorld-FourRooms-v0": {
+          "episodes": 8,
+          "mean_return": 0.0,
+          "success_rate": 0.0,
+          "mean_steps": 250.0,
+          "all_finite": true
+        },
+        "MiniWorld-MazeS3-v0": {
+          "episodes": 8,
+          "mean_return": 0.0,
+          "success_rate": 0.0,
+          "mean_steps": 216.0,
+          "all_finite": true
+        }
+      },
+      "held_out_sampled": {
+        "MiniWorld-TMaze-v0": {
+          "episodes": 8,
+          "mean_return": 0.0,
+          "success_rate": 0.0,
+          "mean_steps": 280.0,
+          "all_finite": true
+        },
+        "MiniWorld-FourRooms-v0": {
+          "episodes": 8,
+          "mean_return": 0.0,
+          "success_rate": 0.0,
+          "mean_steps": 250.0,
+          "all_finite": true
+        },
+        "MiniWorld-MazeS3-v0": {
+          "episodes": 8,
+          "mean_return": 0.361,
+          "success_rate": 0.375,
+          "mean_steps": 150.12,
+          "all_finite": true
+        }
+      }
+    },
+    "trained_frozen": {
+      "seen_deterministic": {
+        "MiniWorld-OneRoom-v0": {
+          "episodes": 8,
+          "mean_return": 0.9581,
+          "success_rate": 1.0,
+          "mean_steps": 37.75,
+          "all_finite": true
+        },
+        "MiniWorld-Hallway-v0": {
+          "episodes": 8,
+          "mean_return": 0.8526,
+          "success_rate": 0.875,
+          "mean_steps": 59.25,
+          "all_finite": true
+        },
+        "MiniWorld-TMazeLeft-v0": {
+          "episodes": 8,
+          "mean_return": 0.2397,
+          "success_rate": 0.25,
+          "mean_steps": 224.38,
+          "all_finite": true
+        }
+      },
+      "seen_sampled": {
+        "MiniWorld-OneRoom-v0": {
+          "episodes": 8,
+          "mean_return": 0.9451,
+          "success_rate": 1.0,
+          "mean_steps": 49.38,
+          "all_finite": true
+        },
+        "MiniWorld-Hallway-v0": {
+          "episodes": 8,
+          "mean_return": 0.9551,
+          "success_rate": 1.0,
+          "mean_steps": 56.12,
+          "all_finite": true
+        },
+        "MiniWorld-TMazeLeft-v0": {
+          "episodes": 8,
+          "mean_return": 0.239,
+          "success_rate": 0.25,
+          "mean_steps": 225.38,
+          "all_finite": true
+        }
+      },
+      "held_out_deterministic": {
+        "MiniWorld-TMaze-v0": {
+          "episodes": 8,
+          "mean_return": 0.0,
+          "success_rate": 0.0,
+          "mean_steps": 280.0,
+          "all_finite": true
+        },
+        "MiniWorld-FourRooms-v0": {
+          "episodes": 8,
+          "mean_return": 0.2427,
+          "success_rate": 0.25,
+          "mean_steps": 196.62,
+          "all_finite": true
+        },
+        "MiniWorld-MazeS3-v0": {
+          "episodes": 8,
+          "mean_return": 0.6126,
+          "success_rate": 0.625,
+          "mean_steps": 94.38,
+          "all_finite": true
+        }
+      },
+      "held_out_sampled": {
+        "MiniWorld-TMaze-v0": {
+          "episodes": 8,
+          "mean_return": 0.0,
+          "success_rate": 0.0,
+          "mean_steps": 280.0,
+          "all_finite": true
+        },
+        "MiniWorld-FourRooms-v0": {
+          "episodes": 8,
+          "mean_return": 0.2405,
+          "success_rate": 0.25,
+          "mean_steps": 199.38,
+          "all_finite": true
+        },
+        "MiniWorld-MazeS3-v0": {
+          "episodes": 8,
+          "mean_return": 0.6109,
+          "success_rate": 0.625,
+          "mean_steps": 96.25,
+          "all_finite": true
+        }
+      }
+    },
+    "restored_checkpoint_frozen": {
+      "seen_deterministic": {
+        "MiniWorld-OneRoom-v0": {
+          "episodes": 8,
+          "mean_return": 0.9581,
+          "success_rate": 1.0,
+          "mean_steps": 37.75,
+          "all_finite": true
+        },
+        "MiniWorld-Hallway-v0": {
+          "episodes": 8,
+          "mean_return": 0.8526,
+          "success_rate": 0.875,
+          "mean_steps": 59.25,
+          "all_finite": true
+        },
+        "MiniWorld-TMazeLeft-v0": {
+          "episodes": 8,
+          "mean_return": 0.2397,
+          "success_rate": 0.25,
+          "mean_steps": 224.38,
+          "all_finite": true
+        }
+      },
+      "held_out_deterministic": {
+        "MiniWorld-TMaze-v0": {
+          "episodes": 8,
+          "mean_return": 0.0,
+          "success_rate": 0.0,
+          "mean_steps": 280.0,
+          "all_finite": true
+        },
+        "MiniWorld-FourRooms-v0": {
+          "episodes": 8,
+          "mean_return": 0.2427,
+          "success_rate": 0.25,
+          "mean_steps": 196.62,
+          "all_finite": true
+        },
+        "MiniWorld-MazeS3-v0": {
+          "episodes": 8,
+          "mean_return": 0.6126,
+          "success_rate": 0.625,
+          "mean_steps": 94.38,
+          "all_finite": true
+        }
+      }
+    }
+  },
+  "bootstrap_ci_summary": {
+    "baseline|seen|deterministic|MiniWorld-OneRoom-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.125,
+        "std": 0.3535533905932738,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.375
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.124861125,
+        "std": 0.35316059277632467,
+        "min": 0.0,
+        "max": 0.998889,
+        "ci95_low": 0.0,
+        "ci95_high": 0.374583375
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 157.625,
+        "std": 63.286056916196,
+        "min": 1.0,
+        "max": 180.0,
+        "ci95_low": 112.875,
+        "ci95_high": 180.0
+      }
+    },
+    "baseline|seen|deterministic|MiniWorld-Hallway-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 250.0,
+        "std": 0.0,
+        "min": 250.0,
+        "max": 250.0,
+        "ci95_low": 250.0,
+        "ci95_high": 250.0
+      }
+    },
+    "baseline|seen|deterministic|MiniWorld-TMazeLeft-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 280.0,
+        "std": 0.0,
+        "min": 280.0,
+        "max": 280.0,
+        "ci95_low": 280.0,
+        "ci95_high": 280.0
+      }
+    },
+    "baseline|held_out|deterministic|MiniWorld-TMaze-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 280.0,
+        "std": 0.0,
+        "min": 280.0,
+        "max": 280.0,
+        "ci95_low": 280.0,
+        "ci95_high": 280.0
+      }
+    },
+    "baseline|held_out|deterministic|MiniWorld-FourRooms-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 250.0,
+        "std": 0.0,
+        "min": 250.0,
+        "max": 250.0,
+        "ci95_low": 250.0,
+        "ci95_high": 250.0
+      }
+    },
+    "baseline|held_out|deterministic|MiniWorld-MazeS3-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 216.0,
+        "std": 0.0,
+        "min": 216.0,
+        "max": 216.0,
+        "ci95_low": 216.0,
+        "ci95_high": 216.0
+      }
+    },
+    "baseline|seen|sampled|MiniWorld-OneRoom-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.125,
+        "std": 0.3535533905932738,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.375
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.124861125,
+        "std": 0.35316059277632467,
+        "min": 0.0,
+        "max": 0.998889,
+        "ci95_low": 0.0,
+        "ci95_high": 0.374583375
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 157.625,
+        "std": 63.286056916196,
+        "min": 1.0,
+        "max": 180.0,
+        "ci95_low": 112.875,
+        "ci95_high": 180.0
+      }
+    },
+    "baseline|seen|sampled|MiniWorld-Hallway-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.25,
+        "std": 0.4629100498862757,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.5
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.2329,
+        "std": 0.43232949074916066,
+        "min": 0.0,
+        "max": 0.9888,
+        "ci95_low": 0.0,
+        "ci95_high": 0.4944
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 208.875,
+        "std": 85.20133717931226,
+        "min": 14.0,
+        "max": 250.0,
+        "ci95_low": 149.875,
+        "ci95_high": 250.0
+      }
+    },
+    "baseline|seen|sampled|MiniWorld-TMazeLeft-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 280.0,
+        "std": 0.0,
+        "min": 280.0,
+        "max": 280.0,
+        "ci95_low": 280.0,
+        "ci95_high": 280.0
+      }
+    },
+    "baseline|held_out|sampled|MiniWorld-TMaze-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 280.0,
+        "std": 0.0,
+        "min": 280.0,
+        "max": 280.0,
+        "ci95_low": 280.0,
+        "ci95_high": 280.0
+      }
+    },
+    "baseline|held_out|sampled|MiniWorld-FourRooms-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 250.0,
+        "std": 0.0,
+        "min": 250.0,
+        "max": 250.0,
+        "ci95_low": 250.0,
+        "ci95_high": 250.0
+      }
+    },
+    "baseline|held_out|sampled|MiniWorld-MazeS3-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.375,
+        "std": 0.5175491695067657,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.125,
+        "ci95_high": 0.75
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.360995375,
+        "std": 0.49894667252778985,
+        "min": 0.0,
+        "max": 0.994444,
+        "ci95_low": 0.11307875,
+        "ci95_high": 0.710781359375
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 150.125,
+        "std": 95.4454780789236,
+        "min": 6.0,
+        "max": 216.0,
+        "ci95_low": 85.74375,
+        "ci95_high": 201.875
+      }
+    },
+    "trained|seen|deterministic|MiniWorld-OneRoom-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.958055625,
+        "std": 0.023038679041606176,
+        "min": 0.923333,
+        "max": 0.998889,
+        "ci95_low": 0.9437499968749999,
+        "ci95_high": 0.97361819375
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 37.75,
+        "std": 20.734718986004403,
+        "min": 1.0,
+        "max": 69.0,
+        "ci95_low": 23.743750000000006,
+        "ci95_high": 50.625
+      }
+    },
+    "trained|seen|deterministic|MiniWorld-Hallway-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.875,
+        "std": 0.3535533905932738,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.625,
+        "ci95_high": 1.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.8526,
+        "std": 0.34480616500951866,
+        "min": 0.0,
+        "max": 0.9952,
+        "ci95_low": 0.6056,
+        "ci95_high": 0.9820025
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 59.25,
+        "std": 79.16844609529012,
+        "min": 6.0,
+        "max": 250.0,
+        "ci95_low": 22.496875000000003,
+        "ci95_high": 118.0
+      }
+    },
+    "trained|seen|deterministic|MiniWorld-TMazeLeft-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.25,
+        "std": 0.4629100498862757,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.5
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.239732125,
+        "std": 0.44390260649845814,
+        "min": 0.0,
+        "max": 0.962857,
+        "ci95_low": 0.0,
+        "ci95_high": 0.480446375
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 224.375,
+        "std": 103.03943419875714,
+        "min": 52.0,
+        "max": 280.0,
+        "ci95_low": 167.375,
+        "ci95_high": 280.0
+      }
+    },
+    "trained|held_out|deterministic|MiniWorld-TMaze-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 280.0,
+        "std": 0.0,
+        "min": 280.0,
+        "max": 280.0,
+        "ci95_low": 280.0,
+        "ci95_high": 280.0
+      }
+    },
+    "trained|held_out|deterministic|MiniWorld-FourRooms-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.25,
+        "std": 0.4629100498862757,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.5031249999999972
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.2427,
+        "std": 0.4493935341896104,
+        "min": 0.0,
+        "max": 0.972,
+        "ci95_low": 0.0,
+        "ci95_high": 0.48900749999999726
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 196.625,
+        "std": 98.83454789264155,
+        "min": 35.0,
+        "max": 250.0,
+        "ci95_low": 141.8656250000006,
+        "ci95_high": 250.0
+      }
+    },
+    "trained|held_out|deterministic|MiniWorld-MazeS3-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.625,
+        "std": 0.5175491695067657,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.25,
+        "ci95_high": 0.875
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.61261575,
+        "std": 0.5074486711030134,
+        "min": 0.0,
+        "max": 0.999074,
+        "ci95_low": 0.24664350000000002,
+        "ci95_high": 0.86597225
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 94.375,
+        "std": 101.61965150219996,
+        "min": 1.0,
+        "max": 216.0,
+        "ci95_low": 36.75,
+        "ci95_high": 165.625
+      }
+    },
+    "trained|seen|sampled|MiniWorld-OneRoom-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.945139,
+        "std": 0.043310820363639264,
+        "min": 0.851111,
+        "max": 0.998889,
+        "ci95_low": 0.9137466531249999,
+        "ci95_high": 0.9709723781249999
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 49.375,
+        "std": 38.97961921678705,
+        "min": 1.0,
+        "max": 134.0,
+        "ci95_low": 26.125,
+        "ci95_high": 77.628125
+      }
+    },
+    "trained|seen|sampled|MiniWorld-Hallway-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0,
+        "ci95_low": 1.0,
+        "ci95_high": 1.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.9551,
+        "std": 0.04238261098948146,
+        "min": 0.8592,
+        "max": 0.992,
+        "ci95_low": 0.9236925,
+        "ci95_high": 0.9772
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 56.125,
+        "std": 52.97826373685182,
+        "min": 10.0,
+        "max": 176.0,
+        "ci95_low": 28.5,
+        "ci95_high": 95.38437499999999
+      }
+    },
+    "trained|seen|sampled|MiniWorld-TMazeLeft-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.25,
+        "std": 0.4629100498862757,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.5
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.239017875,
+        "std": 0.4425968861953722,
+        "min": 0.0,
+        "max": 0.964286,
+        "ci95_low": 0.0,
+        "ci95_high": 0.480089375
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 225.375,
+        "std": 101.33246201066495,
+        "min": 50.0,
+        "max": 280.0,
+        "ci95_low": 167.875,
+        "ci95_high": 280.0
+      }
+    },
+    "trained|held_out|sampled|MiniWorld-TMaze-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 280.0,
+        "std": 0.0,
+        "min": 280.0,
+        "max": 280.0,
+        "ci95_low": 280.0,
+        "ci95_high": 280.0
+      }
+    },
+    "trained|held_out|sampled|MiniWorld-FourRooms-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.25,
+        "std": 0.4629100498862757,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.5031249999999972
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.2405,
+        "std": 0.44531992993801656,
+        "min": 0.0,
+        "max": 0.9632,
+        "ci95_low": 0.0,
+        "ci95_high": 0.48457999999999724
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 199.375,
+        "std": 93.74271400259025,
+        "min": 46.0,
+        "max": 250.0,
+        "ci95_low": 147.40000000000055,
+        "ci95_high": 250.0
+      }
+    },
+    "trained|held_out|sampled|MiniWorld-MazeS3-v0": {
+      "success": {
+        "n": 8.0,
+        "mean": 0.625,
+        "std": 0.5175491695067657,
+        "min": 0.0,
+        "max": 1.0,
+        "ci95_low": 0.25,
+        "ci95_high": 0.875
+      },
+      "return": {
+        "n": 8.0,
+        "mean": 0.610879625,
+        "std": 0.5060685794932025,
+        "min": 0.0,
+        "max": 0.999074,
+        "ci95_low": 0.24641200000000002,
+        "ci95_high": 0.864238890625
+      },
+      "steps": {
+        "n": 8.0,
+        "mean": 96.25,
+        "std": 100.41734340811281,
+        "min": 1.0,
+        "max": 216.0,
+        "ci95_low": 38.621875,
+        "ci95_high": 165.875
+      }
+    }
+  },
+  "checkpoints": {
+    "baseline_path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\miniworld\\miniworld_baseline.pt",
+    "baseline_sha256": "8676d03d627a00e345b8c8fa31c8a6595e6693d8c72531f4aae042cbbbac755d",
+    "trained_path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\miniworld\\miniworld_trained.pt",
+    "trained_sha256": "abfc730509363217fe2cc2f8cb15005121bcd66fc9884cf4e2b12ebf3c6ad0ca",
+    "restored_logit_max_diff": 0.0,
+    "inspect": {
+      "baseline": {
+        "path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\miniworld\\miniworld_baseline.pt",
+        "file_bytes": 795325,
+        "sha256": "8676d03d627a00e345b8c8fa31c8a6595e6693d8c72531f4aae042cbbbac755d",
+        "sidecar_present": true,
+        "state_dict_key": "model_state_dict",
+        "tensor_count": 18,
+        "parameter_count": 196996,
+        "parameter_bytes": 787984,
+        "has_optimizer": false,
+        "metadata": {
+          "stage": "baseline_init",
+          "seed": 42,
+          "model_cfg": {
+            "obs_height": 60,
+            "obs_width": 80,
+            "obs_channels": 3,
+            "hidden_dim": 128,
+            "num_actions": 3,
+            "architecture": "MiniWorldCNNGRU-v1"
+          }
+        }
+      },
+      "trained": {
+        "path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\miniworld\\miniworld_trained.pt",
+        "file_bytes": 2387009,
+        "sha256": "abfc730509363217fe2cc2f8cb15005121bcd66fc9884cf4e2b12ebf3c6ad0ca",
+        "sidecar_present": true,
+        "state_dict_key": "model_state_dict",
+        "tensor_count": 18,
+        "parameter_count": 196996,
+        "parameter_bytes": 787984,
+        "has_optimizer": true,
+        "metadata": {
+          "stage": "trained",
+          "seed": 42,
+          "env_steps": 32768,
+          "model_cfg": {
+            "obs_height": 60,
+            "obs_width": 80,
+            "obs_channels": 3,
+            "hidden_dim": 128,
+            "num_actions": 3,
+            "architecture": "MiniWorldCNNGRU-v1"
+          }
+        }
+      }
+    }
+  },
+  "hardware": {
+    "gpu_memory": {
+      "allocated_mb": 22.1,
+      "reserved_mb": 370.0,
+      "peak_allocated_mb": 200.0,
+      "peak_reserved_mb": 370.0
+    },
+    "warnings": [],
+    "monitor_sample_final": {
+      "timestamp_s": 1795734461.369,
+      "cpu_pct": 72.8,
+      "ram_used_mb": 16859.1,
+      "ram_total_mb": 32479.8,
+      "ram_pct": 51.0,
+      "process_rss_mb": 1989.0,
+      "gpu_util_pct": 0.0,
+      "gpu_temp_c": 74.0,
+      "vram_used_mb": 1796.0,
+      "vram_total_mb": 8192.0,
+      "torch_alloc_mb": 22.1,
+      "torch_peak_mb": 200.0
+    }
+  },
+  "artifacts": {
+    "results_json": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\miniworld\\miniworld_results.json",
+    "episodes_jsonl": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\miniworld\\miniworld_eval_episodes.jsonl",
+    "summary_markdown": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\miniworld\\miniworld_summary.md",
+    "train_csv": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\miniworld\\miniworld_train.csv",
+    "train_meta_json": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\miniworld\\miniworld_train_meta.json"
+  },
+  "last_train_update": {
+    "update": 64,
+    "env_steps": 32768,
+    "train_success_recent": 0.6833,
+    "train_raw_return_recent": 0.6534,
+    "policy_loss": -0.005407,
+    "value_loss": 0.003559,
+    "entropy": 0.399696,
+    "approx_kl": 0.001442,
+    "grad_norm": 0.380538,
+    "kl_early_stops": 0.0,
+    "gpu_temp_c": 75.0,
+    "vram_used_mb": 2924.0
+  }
+}

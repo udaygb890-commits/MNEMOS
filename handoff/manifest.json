@@ -1,0 +1,194 @@
+{
+  "package_name": "mnemos-devforge-track1-handoff",
+  "package_version": "1.0.0",
+  "creation_date": "2026-11-26T20:10:11Z",
+  "target_competition": "Yugaantar 2026 - DevForge Track 1 (Can It Play DOOM?)",
+  "transfer_scope": "Architecture, empirical non-combat research findings, failure diagnostics, software correctness checks, hardware benchmarks, and compliance checklists. Zero model weights, zero executable competition-agent policies, zero combat code, and zero hidden evaluation assets.",
+  "payload_file_count": 29,
+  "payload_total_bytes": 609626,
+  "included_files": [
+    {
+      "path": "ARCHITECTURE.md",
+      "size_bytes": 6635,
+      "sha256": "47e19e130d7a4592f2ac390be05612536656daefd69b0c9603adb83dc7a5d9e4"
+    },
+    {
+      "path": "diagrams/architecture_diagram.png",
+      "size_bytes": 127449,
+      "sha256": "86c4b1b2581de208049a934e5b8026429c4c9178062f924a5761116a915411cb"
+    },
+    {
+      "path": "diagrams/behavioural_investigation_overview.png",
+      "size_bytes": 39977,
+      "sha256": "7fa720017da6c89c3576d50f96c2d3df8ba48b2967674fa2e90cb6f39431d942"
+    },
+    {
+      "path": "diagrams/extended_learning_curves.png",
+      "size_bytes": 46725,
+      "sha256": "73b5b1ea6bc6ca8f8a22d46699993d47adad0572ab5fde0d8ec9da06c0972e63"
+    },
+    {
+      "path": "diagrams/phase6_ablation_comparison.png",
+      "size_bytes": 36291,
+      "sha256": "d6c488f676159f76fd1d70370cf8f751ec97ccfbf59aeb737de38a3b12a7bff8"
+    },
+    {
+      "path": "diagrams/phase6_memory_retention_curve.png",
+      "size_bytes": 38959,
+      "sha256": "7d5d9d78d5cec05fb96eb0e924b4573637d7a72888385c5f1b098acff4f442d7"
+    },
+    {
+      "path": "diagrams/phase6_symbol_gru_heatmap.png",
+      "size_bytes": 45859,
+      "sha256": "eabe86ba250db807ba9a45614ebd982ac5ca056eaabf4604c5e3056bb57d6de6"
+    },
+    {
+      "path": "diagrams/post_stabilization_curves.png",
+      "size_bytes": 44144,
+      "sha256": "aa49ea587f0c0e10ebe8b84c04f722bf9640f3ae02686fcd32095bf06ba284e3"
+    },
+    {
+      "path": "diagrams/ppo_bptt_lifecycle.png",
+      "size_bytes": 122140,
+      "sha256": "f8f5ebc907f5924cd7b4a523aca21f9257208ba530fdf258afa80793e7c2545d"
+    },
+    {
+      "path": "ENGINEERING_DECISIONS.md",
+      "size_bytes": 5059,
+      "sha256": "df77e69c244c23a1381c0629b04a7b106bb7677bf4af7dd7128f73ee8703db91"
+    },
+    {
+      "path": "EXPERIMENTAL_RESULTS.md",
+      "size_bytes": 9713,
+      "sha256": "95b3418deaa0cad25676b158a7524d62c69c073818e29087c938425b995603ee"
+    },
+    {
+      "path": "FAILURES_AND_LEARNINGS.md",
+      "size_bytes": 6168,
+      "sha256": "65bb6a9ef25c2e74a54ae7f4ea6fbfc92ef4ae38a268973770f48548349fc046"
+    },
+    {
+      "path": "HARDWARE_BENCHMARKS.md",
+      "size_bytes": 4588,
+      "sha256": "b38d3d3c2fbfc9818e0d3a2f58d85c5a270251fb80f218cbe88ed6e9887dbfba"
+    },
+    {
+      "path": "KNOWN_LIMITATIONS.md",
+      "size_bytes": 2993,
+      "sha256": "953a3516fdee1094f0001dcf889a86f082caf0c749dd9886def4359e5de445d5"
+    },
+    {
+      "path": "OFFICIAL_REQUIREMENTS.md",
+      "size_bytes": 4665,
+      "sha256": "ea50551f04b1c33f8664c37dd406a87bdf2dec35d0c7b6a6882f50b3d5872381"
+    },
+    {
+      "path": "PROJECT_OVERVIEW.md",
+      "size_bytes": 5781,
+      "sha256": "41487ce9bce6649161b39533fd4c4d9153193b4eb905162012f8d15ef6023434"
+    },
+    {
+      "path": "RECEIVER_INSTRUCTIONS.md",
+      "size_bytes": 2904,
+      "sha256": "d805c0f9a30a4530355cdcbd447adfcb989c9ed404504e5f931a72c291d740eb"
+    },
+    {
+      "path": "reports/behavioural_investigation_report.md",
+      "size_bytes": 9348,
+      "sha256": "0499cae196fed634fe5b790570aaa9fedcd41cbf48de51831439965e91370ed4"
+    },
+    {
+      "path": "reports/extended_vizdoom_report.md",
+      "size_bytes": 9652,
+      "sha256": "23583e48b587b772ffdb8da4c5b718a152572f12e795b40ecf6e656d313fe2b7"
+    },
+    {
+      "path": "reports/frozen_eval_comparison.csv",
+      "size_bytes": 2885,
+      "sha256": "aba8b927cb9476d95f2cd19cd3b6e1d17122e2504f2fbe4c650b875aac68ae0c"
+    },
+    {
+      "path": "reports/hardware_latency_benchmarks.csv",
+      "size_bytes": 902,
+      "sha256": "495fe87d7a0ada31bd406e4eee52a4f36d435633f92f3f5aabe0103ce16fa88a"
+    },
+    {
+      "path": "reports/phase6_memory_research_summary.md",
+      "size_bytes": 4083,
+      "sha256": "e62b84c77b92c01972a854083661784d839d6ef180a753ccc130669d92791fac"
+    },
+    {
+      "path": "reports/post_stabilization_report.md",
+      "size_bytes": 6844,
+      "sha256": "bf443d19c8a6ebc7cf8e15a2bacad7e67b0070efe646031541b160fe01d3fa25"
+    },
+    {
+      "path": "reports/reward_integrity_decomposition.csv",
+      "size_bytes": 511,
+      "sha256": "f0d14e4da309a7362f2706188e528c50292f758b5ad279689ce639c90ed6cfef"
+    },
+    {
+      "path": "reports/spatial_research_summary.md",
+      "size_bytes": 3158,
+      "sha256": "5ca9553375bcc1f8d76fafbe19c9a83f8ff1de72365b38ac20d390c9af4d9a54"
+    },
+    {
+      "path": "reports/stabilization_audit_report.md",
+      "size_bytes": 10733,
+      "sha256": "dc66b3a498c8679e939e237c12ceaafbd310786b9da2cb3b531c05c00091bfcd"
+    },
+    {
+      "path": "SOFTWARE_CORRECTNESS.md",
+      "size_bytes": 4649,
+      "sha256": "f813a34eaf73003f7915d4c3afbbeb7996b947cc1be6bf67c5e8a89b5c85f575"
+    },
+    {
+      "path": "START_HERE.md",
+      "size_bytes": 3762,
+      "sha256": "ca7628edd1276426e9b02061c407009146698d54553e5ef3b652d5422f8d743e"
+    },
+    {
+      "path": "SUBMISSION_CHECKLIST.md",
+      "size_bytes": 3049,
+      "sha256": "b49a29c1f7bbe6b0db99baddef05c07ec883b2d7194129fb8efa4aa61057e4ac"
+    }
+  ],
+  "excluded_artifacts": [
+    "API keys, tokens, credentials, and personal/host-specific filesystem paths",
+    "Virtual environments (.venv) and Python/test caches (__pycache__, .pytest_cache)",
+    "Git repository history (.git)",
+    "Trained neural weights (*.pt, *.pth, *.sha256 sidecars)",
+    "Executable competition-agent policies and training source modules (*.py)",
+    "Combat-specific logic, enemy targeting, and Tier 1 / Tier 4 implementations",
+    "Competition-specific training recipes and optimizer hyperparameter configs",
+    "Hidden evaluation maps, test WADs, and raw engine assets (*.wad)"
+  ],
+  "source_report_references": [
+    "reports/phase6_memory_research_summary.md",
+    "reports/extended_vizdoom_report.md",
+    "reports/stabilization_audit_report.md",
+    "reports/post_stabilization_report.md",
+    "reports/behavioural_investigation_report.md",
+    "reports/spatial_research_summary.md",
+    "reports/frozen_eval_comparison.csv",
+    "reports/reward_integrity_decomposition.csv",
+    "reports/hardware_latency_benchmarks.csv",
+    "diagrams/architecture_diagram.png",
+    "diagrams/ppo_bptt_lifecycle.png",
+    "diagrams/phase6_ablation_comparison.png",
+    "diagrams/phase6_memory_retention_curve.png",
+    "diagrams/phase6_symbol_gru_heatmap.png",
+    "diagrams/extended_learning_curves.png",
+    "diagrams/post_stabilization_curves.png",
+    "diagrams/behavioural_investigation_overview.png"
+  ],
+  "known_limitations": [
+    "Zero Tier 1 combat or Tier 4 full-gauntlet training or evaluation performed",
+    "Zero final competition weights present under submission/weights/ (only .gitkeep)",
+    "0% deterministic door/keycard completion across audited non-combat ViZDoom snapshots",
+    "Exploration cell-bonus hacking risk under short rollout horizons without persistent resets",
+    "Confirmed auto-closing door bounce penalty defect in NonCombatProgressTracker when idle",
+    "Official Docker container (validate.py --docker) and Linux cgroup RAM/CPU limits unverified locally on Windows 11",
+    "Spatial backtracking fragility on perpendicular keycard alcoves (dev_keycard_vault)"
+  ]
+}

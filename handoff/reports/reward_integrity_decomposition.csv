@@ -1,0 +1,5 @@
+checkpoint,exit_count,timeout_count,min_exit_shaped_return,mean_exit_shaped_return,max_timeout_shaped_return,mean_timeout_shaped_return,timeouts_exceeding_min_exit_return,timeouts_exceeding_mean_exit_return,corr_shaped_return_vs_exit,corr_cell_reward_vs_exit
+phase4_baseline,20,52,3.87,8.12,5.85,0.7981,5,0,0.7673,-0.002
+extended_32896,25,47,4.06,8.3052,3.85,-0.2628,0,0,0.8408,0.3136
+post_stab_latest,3,69,4.07,4.1667,10.45,2.9913,21,21,0.064,-0.1394
+spatial_latest_48640,16,56,3.78,7.35,7.75,,,1,0.6242,

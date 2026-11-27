@@ -1,0 +1,3 @@
+step,elapsed_s,det_fam_dev_exit_rate,samp_fam_dev_exit_rate,combined_completion_score,mean_doors_opened,mean_bounces
+24576,952.64,0.0,0.2857,0.1714,0.143,0.214
+48640,2038.43,0.1429,0.5,0.3571,0.286,0.929

@@ -1,0 +1,30 @@
+{
+  "agent": {
+    "entity_feature_dim": 5,
+    "entity_slots": 32,
+    "entity_type_count": 12,
+    "gru_hidden": 128,
+    "num_actions": 9,
+    "ray_count": 64,
+    "ray_hit_types": 6,
+    "sensor_hidden": 128,
+    "vitals_dim": 17
+  },
+  "batch_size": 64,
+  "entropy_coeff": 0.01,
+  "episode_ticks": 150,
+  "eval_interval": 2048,
+  "gae_lambda": 0.95,
+  "gamma": 0.99,
+  "learning_rate": 0.0003,
+  "log_interval": 1,
+  "max_grad_norm": 0.5,
+  "num_envs": 1,
+  "ppo_clip": 0.2,
+  "ppo_epochs": 4,
+  "rollout_steps": 128,
+  "save_interval": 4096,
+  "seed": 42,
+  "total_steps": 4096,
+  "value_loss_coeff": 0.5
+}

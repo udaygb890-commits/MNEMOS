@@ -1,0 +1,13 @@
+step,elapsed_s,split,inference,scenarios,total_episodes,total_exits,overall_exit_rate,mean_scenario_exit_rate,mean_shaped_return,mean_doors_opened,mean_keys_collected,mean_unique_cells,all_finite
+0,247.59,familiar,deterministic,3,6,2,0.3333,0.3333,1.24,0.0,0.333,7.33,True
+0,247.59,familiar,sampled,3,6,6,1.0,1.0,7.0267,0.667,0.333,15.67,True
+0,247.59,dev,deterministic,4,8,0,0.0,0.0,-0.75,0.0,0.0,11.0,True
+0,247.59,dev,sampled,4,8,2,0.25,0.25,4.4437,0.75,0.125,30.0,True
+0,247.59,unfamiliar,deterministic,5,10,0,0.0,0.0,-0.29,0.0,0.4,14.4,True
+0,247.59,unfamiliar,sampled,5,10,3,0.3,0.3,6.038,0.8,0.6,34.0,True
+32768,1363.45,familiar,deterministic,3,6,0,0.0,0.0,0.6667,0.0,0.333,12.67,True
+32768,1363.45,familiar,sampled,3,6,2,0.3333,0.3333,2.835,0.333,0.333,15.17,True
+32768,1363.45,dev,deterministic,4,8,0,0.0,0.0,2.25,0.0,0.0,31.0,True
+32768,1363.45,dev,sampled,4,8,0,0.0,0.0,4.8563,0.25,0.0,45.75,True
+32768,1363.45,unfamiliar,deterministic,5,10,0,0.0,0.0,1.06,0.0,0.2,25.4,True
+32768,1363.45,unfamiliar,sampled,5,10,0,0.0,0.0,5.26,0.1,0.5,48.4,True

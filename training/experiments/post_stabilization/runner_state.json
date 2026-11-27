@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "global_step": 32768,
+  "update_idx": 256,
+  "episodes_total": 74,
+  "elapsed_s": 1366.26,
+  "best_dev_rate": 0.25,
+  "latest_checkpoint": "training/experiments/post_stabilization/checkpoints/latest.pt",
+  "latest_sha256": "40a9dd4b3c47fc3908dbfb28457f2b6d91bfb13c9fbef4625cf15a7fdb7e3a98",
+  "consecutive_errors": 0,
+  "error_log": []
+}

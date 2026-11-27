@@ -1,0 +1,734 @@
+{
+  "suite": "minigrid_external_research",
+  "smoke": false,
+  "device": "cpu",
+  "seed": 101,
+  "total_seconds": 329.17,
+  "minigrid_provenance": {
+    "available": true,
+    "path": "C:\\Users\\Admin\\DevForge\\_external_repos\\Minigrid",
+    "commit_sha": "9b3916d7f6e32a6e6255a25894783ed5e18c43c7",
+    "commit_short": "9b3916d7f6e3",
+    "license_file_header": "Apache License | Version 2.0, January 2004 | http://www.apache.org/licenses/",
+    "pyproject_license_line": "license = { text = \"MIT License\" }"
+  },
+  "registered_envs": {
+    "minigrid_version": "3.2.0",
+    "gymnasium_version": "1.4.0",
+    "all_required_registered": true,
+    "envs": {
+      "MiniGrid-MemoryS7-v0": {
+        "registered": true,
+        "width": 7,
+        "height": 7,
+        "max_steps": 245,
+        "image_shape": [
+          7,
+          7,
+          3
+        ],
+        "action_space_n": 7,
+        "mission": "go to the matching object at the end of the hallway"
+      },
+      "MiniGrid-MemoryS9-v0": {
+        "registered": true,
+        "width": 9,
+        "height": 9,
+        "max_steps": 405,
+        "image_shape": [
+          7,
+          7,
+          3
+        ],
+        "action_space_n": 7,
+        "mission": "go to the matching object at the end of the hallway"
+      },
+      "MiniGrid-MemoryS11-v0": {
+        "registered": true,
+        "width": 11,
+        "height": 11,
+        "max_steps": 605,
+        "image_shape": [
+          7,
+          7,
+          3
+        ],
+        "action_space_n": 7,
+        "mission": "go to the matching object at the end of the hallway"
+      },
+      "MiniGrid-MemoryS13-v0": {
+        "registered": true,
+        "width": 13,
+        "height": 13,
+        "max_steps": 845,
+        "image_shape": [
+          7,
+          7,
+          3
+        ],
+        "action_space_n": 7,
+        "mission": "go to the matching object at the end of the hallway"
+      },
+      "MiniGrid-DoorKey-5x5-v0": {
+        "registered": true,
+        "width": 5,
+        "height": 5,
+        "max_steps": 250,
+        "image_shape": [
+          7,
+          7,
+          3
+        ],
+        "action_space_n": 7,
+        "mission": "use the key to open the door and then get to the goal"
+      },
+      "MiniGrid-DoorKey-6x6-v0": {
+        "registered": true,
+        "width": 6,
+        "height": 6,
+        "max_steps": 360,
+        "image_shape": [
+          7,
+          7,
+          3
+        ],
+        "action_space_n": 7,
+        "mission": "use the key to open the door and then get to the goal"
+      },
+      "MiniGrid-DoorKey-8x8-v0": {
+        "registered": true,
+        "width": 8,
+        "height": 8,
+        "max_steps": 640,
+        "image_shape": [
+          7,
+          7,
+          3
+        ],
+        "action_space_n": 7,
+        "mission": "use the key to open the door and then get to the goal"
+      },
+      "MiniGrid-Unlock-v0": {
+        "registered": true,
+        "width": 11,
+        "height": 6,
+        "max_steps": 288,
+        "image_shape": [
+          7,
+          7,
+          3
+        ],
+        "action_space_n": 7,
+        "mission": "open the door"
+      }
+    }
+  },
+  "wrapper_comparison": {
+    "env_id": "MiniGrid-MemoryS7-v0",
+    "raw_image_shape": [
+      7,
+      7,
+      3
+    ],
+    "compact_obs_dim": 984,
+    "compact_obs_dtype": "float32",
+    "compact_active_bits": 148,
+    "flat_obs_dim": 2835,
+    "flat_obs_dtype": "uint8",
+    "flat_active_values": 81,
+    "compression_ratio": 2.88
+  },
+  "parameter_parity": {
+    "gru_params": 126184,
+    "memoryless_params": 126217,
+    "diff_pct": 0.0262
+  },
+  "memory_benchmark": {
+    "gru": {
+      "train": {
+        "model_kind": "gru",
+        "parameter_count": 126184,
+        "train_env_id": "MiniGrid-MemoryS7-v0",
+        "total_steps": 122880,
+        "train_seconds": 95.84,
+        "episodes_completed": 14760,
+        "tail100_win_rate": 0.71,
+        "tail100_mean_return": 0.6949,
+        "final_entropy": 0.2635,
+        "checkpoint_path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\gru_memory.pt",
+        "checkpoint_sha256": "6f01deb1b785d2330878153364400881c7019c8fb7c377ddd87401672390e116",
+        "checkpoint_info": {
+          "path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\gru_memory.pt",
+          "file_bytes": 509797,
+          "sha256": "6f01deb1b785d2330878153364400881c7019c8fb7c377ddd87401672390e116",
+          "sidecar_present": true,
+          "state_dict_key": "model_state_dict",
+          "tensor_count": 10,
+          "parameter_count": 126184,
+          "parameter_bytes": 504736,
+          "has_optimizer": false,
+          "metadata": {
+            "benchmark": "minigrid_external_research",
+            "task": "memory",
+            "train_env_id": "MiniGrid-MemoryS7-v0",
+            "model_kind": "gru",
+            "parameter_count": 126184,
+            "obs_dim": 984,
+            "num_actions": 7,
+            "train_steps": 122880,
+            "train_seconds": 95.84,
+            "config": {
+              "task": "memory",
+              "seed": 101,
+              "num_envs": 16,
+              "rollout_steps": 32,
+              "total_updates": 240,
+              "phase1_updates": 160,
+              "ppo_epochs": 4,
+              "minibatch_envs": 8,
+              "lr": 0.0007,
+              "phase2_lr": 0.0004,
+              "gamma": 0.99,
+              "gae_lambda": 0.95,
+              "clip_eps": 0.2,
+              "value_coef": 0.5,
+              "max_grad_norm": 0.5,
+              "entropy_coef": 0.01
+            },
+            "role": "primary_memory_benchmark",
+            "minigrid_commit": "9b3916d7f6e32a6e6255a25894783ed5e18c43c7"
+          }
+        }
+      },
+      "frozen_eval": {
+        "checkpoint_path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\gru_memory.pt",
+        "sha256_sidecar": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\gru_memory.pt.sha256",
+        "verified_sha256": "6f01deb1b785d2330878153364400881c7019c8fb7c377ddd87401672390e116",
+        "weights_only_metadata_keys": [
+          "benchmark",
+          "config",
+          "minigrid_commit",
+          "model_kind",
+          "num_actions",
+          "obs_dim",
+          "parameter_count",
+          "role",
+          "task",
+          "train_env_id",
+          "train_seconds",
+          "train_steps"
+        ],
+        "evaluations": {
+          "MiniGrid-MemoryS7-v0": {
+            "deterministic": {
+              "env_id": "MiniGrid-MemoryS7-v0",
+              "mode": "deterministic",
+              "episodes": 100,
+              "wins": 58,
+              "success_rate": 0.58,
+              "mean_return": 0.5702,
+              "mean_steps": 4.39,
+              "all_finite": true,
+              "x1_episodes": 19,
+              "x1_success_rate": 1.0,
+              "xgt1_episodes": 81,
+              "xgt1_success_rate": 0.4815
+            },
+            "sampled": {
+              "env_id": "MiniGrid-MemoryS7-v0",
+              "mode": "sampled",
+              "episodes": 100,
+              "wins": 58,
+              "success_rate": 0.58,
+              "mean_return": 0.5697,
+              "mean_steps": 4.55,
+              "all_finite": true,
+              "x1_episodes": 19,
+              "x1_success_rate": 1.0,
+              "xgt1_episodes": 81,
+              "xgt1_success_rate": 0.4815
+            }
+          },
+          "MiniGrid-MemoryS9-v0": {
+            "deterministic": {
+              "env_id": "MiniGrid-MemoryS9-v0",
+              "mode": "deterministic",
+              "episodes": 100,
+              "wins": 48,
+              "success_rate": 0.48,
+              "mean_return": 0.4745,
+              "mean_steps": 5.29,
+              "all_finite": true,
+              "x1_episodes": 13,
+              "x1_success_rate": 0.4615,
+              "xgt1_episodes": 87,
+              "xgt1_success_rate": 0.4828
+            },
+            "sampled": {
+              "env_id": "MiniGrid-MemoryS9-v0",
+              "mode": "sampled",
+              "episodes": 100,
+              "wins": 51,
+              "success_rate": 0.51,
+              "mean_return": 0.504,
+              "mean_steps": 5.43,
+              "all_finite": true,
+              "x1_episodes": 13,
+              "x1_success_rate": 0.4615,
+              "xgt1_episodes": 87,
+              "xgt1_success_rate": 0.5172
+            }
+          }
+        }
+      }
+    },
+    "memoryless": {
+      "train": {
+        "model_kind": "memoryless",
+        "parameter_count": 126217,
+        "train_env_id": "MiniGrid-MemoryS7-v0",
+        "total_steps": 122880,
+        "train_seconds": 74.66,
+        "episodes_completed": 15356,
+        "tail100_win_rate": 0.45,
+        "tail100_mean_return": 0.4409,
+        "final_entropy": 0.4895,
+        "checkpoint_path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\mlp_baseline.pt",
+        "checkpoint_sha256": "322d639e2c341a7e02e8b46efe0609e2f374e987a497140346d5c6a2281334e9",
+        "checkpoint_info": {
+          "path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\mlp_baseline.pt",
+          "file_bytes": 510021,
+          "sha256": "322d639e2c341a7e02e8b46efe0609e2f374e987a497140346d5c6a2281334e9",
+          "sidecar_present": true,
+          "state_dict_key": "model_state_dict",
+          "tensor_count": 10,
+          "parameter_count": 126217,
+          "parameter_bytes": 504868,
+          "has_optimizer": false,
+          "metadata": {
+            "benchmark": "minigrid_external_research",
+            "task": "memory",
+            "train_env_id": "MiniGrid-MemoryS7-v0",
+            "model_kind": "memoryless",
+            "parameter_count": 126217,
+            "obs_dim": 984,
+            "num_actions": 7,
+            "train_steps": 122880,
+            "train_seconds": 74.66,
+            "config": {
+              "task": "memory",
+              "seed": 101,
+              "num_envs": 16,
+              "rollout_steps": 32,
+              "total_updates": 240,
+              "phase1_updates": 160,
+              "ppo_epochs": 4,
+              "minibatch_envs": 8,
+              "lr": 0.0007,
+              "phase2_lr": 0.0004,
+              "gamma": 0.99,
+              "gae_lambda": 0.95,
+              "clip_eps": 0.2,
+              "value_coef": 0.5,
+              "max_grad_norm": 0.5,
+              "entropy_coef": 0.01
+            },
+            "role": "primary_memory_benchmark",
+            "minigrid_commit": "9b3916d7f6e32a6e6255a25894783ed5e18c43c7"
+          }
+        }
+      },
+      "frozen_eval": {
+        "checkpoint_path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\mlp_baseline.pt",
+        "sha256_sidecar": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\mlp_baseline.pt.sha256",
+        "verified_sha256": "322d639e2c341a7e02e8b46efe0609e2f374e987a497140346d5c6a2281334e9",
+        "weights_only_metadata_keys": [
+          "benchmark",
+          "config",
+          "minigrid_commit",
+          "model_kind",
+          "num_actions",
+          "obs_dim",
+          "parameter_count",
+          "role",
+          "task",
+          "train_env_id",
+          "train_seconds",
+          "train_steps"
+        ],
+        "evaluations": {
+          "MiniGrid-MemoryS7-v0": {
+            "deterministic": {
+              "env_id": "MiniGrid-MemoryS7-v0",
+              "mode": "deterministic",
+              "episodes": 100,
+              "wins": 48,
+              "success_rate": 0.48,
+              "mean_return": 0.4724,
+              "mean_steps": 4.39,
+              "all_finite": true,
+              "x1_episodes": 19,
+              "x1_success_rate": 0.4737,
+              "xgt1_episodes": 81,
+              "xgt1_success_rate": 0.4815
+            },
+            "sampled": {
+              "env_id": "MiniGrid-MemoryS7-v0",
+              "mode": "sampled",
+              "episodes": 100,
+              "wins": 54,
+              "success_rate": 0.54,
+              "mean_return": 0.5305,
+              "mean_steps": 4.8,
+              "all_finite": true,
+              "x1_episodes": 19,
+              "x1_success_rate": 0.6842,
+              "xgt1_episodes": 81,
+              "xgt1_success_rate": 0.5062
+            }
+          },
+          "MiniGrid-MemoryS9-v0": {
+            "deterministic": {
+              "env_id": "MiniGrid-MemoryS9-v0",
+              "mode": "deterministic",
+              "episodes": 100,
+              "wins": 48,
+              "success_rate": 0.48,
+              "mean_return": 0.4745,
+              "mean_steps": 5.29,
+              "all_finite": true,
+              "x1_episodes": 13,
+              "x1_success_rate": 0.4615,
+              "xgt1_episodes": 87,
+              "xgt1_success_rate": 0.4828
+            },
+            "sampled": {
+              "env_id": "MiniGrid-MemoryS9-v0",
+              "mode": "sampled",
+              "episodes": 100,
+              "wins": 53,
+              "success_rate": 0.53,
+              "mean_return": 0.5233,
+              "mean_steps": 5.7,
+              "all_finite": true,
+              "x1_episodes": 13,
+              "x1_success_rate": 0.5385,
+              "xgt1_episodes": 87,
+              "xgt1_success_rate": 0.5287
+            }
+          }
+        }
+      }
+    }
+  },
+  "doorkey_benchmark": {
+    "gru": {
+      "train": {
+        "model_kind": "gru",
+        "parameter_count": 126184,
+        "train_env_id": "MiniGrid-DoorKey-6x6-v0",
+        "total_steps": 65536,
+        "train_seconds": 35.92,
+        "episodes_completed": 243,
+        "tail100_win_rate": 0.83,
+        "tail100_mean_return": 0.5677,
+        "final_entropy": 1.4046,
+        "checkpoint_path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\gru_doorkey.pt",
+        "checkpoint_sha256": "0f12045c743404310960e24f4c737688fa9391e3362f4a18a48372dea2301678",
+        "checkpoint_info": {
+          "path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\gru_doorkey.pt",
+          "file_bytes": 509813,
+          "sha256": "0f12045c743404310960e24f4c737688fa9391e3362f4a18a48372dea2301678",
+          "sidecar_present": true,
+          "state_dict_key": "model_state_dict",
+          "tensor_count": 10,
+          "parameter_count": 126184,
+          "parameter_bytes": 504736,
+          "has_optimizer": false,
+          "metadata": {
+            "benchmark": "minigrid_external_research",
+            "task": "doorkey",
+            "train_env_id": "MiniGrid-DoorKey-6x6-v0",
+            "model_kind": "gru",
+            "parameter_count": 126184,
+            "obs_dim": 984,
+            "num_actions": 7,
+            "train_steps": 65536,
+            "train_seconds": 35.92,
+            "config": {
+              "task": "doorkey",
+              "seed": 101,
+              "num_envs": 16,
+              "rollout_steps": 64,
+              "total_updates": 64,
+              "phase1_updates": 0,
+              "ppo_epochs": 3,
+              "minibatch_envs": 8,
+              "lr": 0.0007,
+              "phase2_lr": 0.0004,
+              "gamma": 0.99,
+              "gae_lambda": 0.95,
+              "clip_eps": 0.2,
+              "value_coef": 0.5,
+              "max_grad_norm": 0.5,
+              "entropy_coef": 0.02
+            },
+            "role": "doorkey_progression_benchmark",
+            "minigrid_commit": "9b3916d7f6e32a6e6255a25894783ed5e18c43c7"
+          }
+        }
+      },
+      "frozen_eval": {
+        "checkpoint_path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\gru_doorkey.pt",
+        "sha256_sidecar": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\gru_doorkey.pt.sha256",
+        "verified_sha256": "0f12045c743404310960e24f4c737688fa9391e3362f4a18a48372dea2301678",
+        "weights_only_metadata_keys": [
+          "benchmark",
+          "config",
+          "minigrid_commit",
+          "model_kind",
+          "num_actions",
+          "obs_dim",
+          "parameter_count",
+          "role",
+          "task",
+          "train_env_id",
+          "train_seconds",
+          "train_steps"
+        ],
+        "evaluations": {
+          "MiniGrid-DoorKey-6x6-v0": {
+            "deterministic": {
+              "env_id": "MiniGrid-DoorKey-6x6-v0",
+              "mode": "deterministic",
+              "episodes": 50,
+              "wins": 0,
+              "success_rate": 0.0,
+              "mean_return": 0.0,
+              "mean_steps": 360.0,
+              "all_finite": true
+            },
+            "sampled": {
+              "env_id": "MiniGrid-DoorKey-6x6-v0",
+              "mode": "sampled",
+              "episodes": 50,
+              "wins": 49,
+              "success_rate": 0.98,
+              "mean_return": 0.7475,
+              "mean_steps": 100.2,
+              "all_finite": true
+            }
+          },
+          "MiniGrid-DoorKey-8x8-v0": {
+            "deterministic": {
+              "env_id": "MiniGrid-DoorKey-8x8-v0",
+              "mode": "deterministic",
+              "episodes": 50,
+              "wins": 0,
+              "success_rate": 0.0,
+              "mean_return": 0.0,
+              "mean_steps": 640.0,
+              "all_finite": true
+            },
+            "sampled": {
+              "env_id": "MiniGrid-DoorKey-8x8-v0",
+              "mode": "sampled",
+              "episodes": 50,
+              "wins": 37,
+              "success_rate": 0.74,
+              "mean_return": 0.4695,
+              "mean_steps": 358.72,
+              "all_finite": true
+            }
+          },
+          "MiniGrid-Unlock-v0": {
+            "deterministic": {
+              "env_id": "MiniGrid-Unlock-v0",
+              "mode": "deterministic",
+              "episodes": 50,
+              "wins": 0,
+              "success_rate": 0.0,
+              "mean_return": 0.0,
+              "mean_steps": 288.0,
+              "all_finite": true
+            },
+            "sampled": {
+              "env_id": "MiniGrid-Unlock-v0",
+              "mode": "sampled",
+              "episodes": 50,
+              "wins": 23,
+              "success_rate": 0.46,
+              "mean_return": 0.2987,
+              "mean_steps": 207.14,
+              "all_finite": true
+            }
+          }
+        }
+      }
+    },
+    "memoryless": {
+      "train": {
+        "model_kind": "memoryless",
+        "parameter_count": 126217,
+        "train_env_id": "MiniGrid-DoorKey-6x6-v0",
+        "total_steps": 65536,
+        "train_seconds": 20.02,
+        "episodes_completed": 861,
+        "tail100_win_rate": 1.0,
+        "tail100_mean_return": 0.9398,
+        "final_entropy": 0.5443,
+        "checkpoint_path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\mlp_doorkey.pt",
+        "checkpoint_sha256": "86dd0dec19890068114220d92e6d7f60ac79e790ecf55df975a04fefc2f41b88",
+        "checkpoint_info": {
+          "path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\mlp_doorkey.pt",
+          "file_bytes": 510005,
+          "sha256": "86dd0dec19890068114220d92e6d7f60ac79e790ecf55df975a04fefc2f41b88",
+          "sidecar_present": true,
+          "state_dict_key": "model_state_dict",
+          "tensor_count": 10,
+          "parameter_count": 126217,
+          "parameter_bytes": 504868,
+          "has_optimizer": false,
+          "metadata": {
+            "benchmark": "minigrid_external_research",
+            "task": "doorkey",
+            "train_env_id": "MiniGrid-DoorKey-6x6-v0",
+            "model_kind": "memoryless",
+            "parameter_count": 126217,
+            "obs_dim": 984,
+            "num_actions": 7,
+            "train_steps": 65536,
+            "train_seconds": 20.02,
+            "config": {
+              "task": "doorkey",
+              "seed": 101,
+              "num_envs": 16,
+              "rollout_steps": 64,
+              "total_updates": 64,
+              "phase1_updates": 0,
+              "ppo_epochs": 3,
+              "minibatch_envs": 8,
+              "lr": 0.0007,
+              "phase2_lr": 0.0004,
+              "gamma": 0.99,
+              "gae_lambda": 0.95,
+              "clip_eps": 0.2,
+              "value_coef": 0.5,
+              "max_grad_norm": 0.5,
+              "entropy_coef": 0.02
+            },
+            "role": "doorkey_progression_benchmark",
+            "minigrid_commit": "9b3916d7f6e32a6e6255a25894783ed5e18c43c7"
+          }
+        }
+      },
+      "frozen_eval": {
+        "checkpoint_path": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\mlp_doorkey.pt",
+        "sha256_sidecar": "C:\\Users\\Admin\\DevForge\\MNEMOS\\training\\experiments\\external_research\\minigrid\\mlp_doorkey.pt.sha256",
+        "verified_sha256": "86dd0dec19890068114220d92e6d7f60ac79e790ecf55df975a04fefc2f41b88",
+        "weights_only_metadata_keys": [
+          "benchmark",
+          "config",
+          "minigrid_commit",
+          "model_kind",
+          "num_actions",
+          "obs_dim",
+          "parameter_count",
+          "role",
+          "task",
+          "train_env_id",
+          "train_seconds",
+          "train_steps"
+        ],
+        "evaluations": {
+          "MiniGrid-DoorKey-6x6-v0": {
+            "deterministic": {
+              "env_id": "MiniGrid-DoorKey-6x6-v0",
+              "mode": "deterministic",
+              "episodes": 50,
+              "wins": 34,
+              "success_rate": 0.68,
+              "mean_return": 0.6519,
+              "mean_steps": 126.46,
+              "all_finite": true
+            },
+            "sampled": {
+              "env_id": "MiniGrid-DoorKey-6x6-v0",
+              "mode": "sampled",
+              "episodes": 50,
+              "wins": 50,
+              "success_rate": 1.0,
+              "mean_return": 0.9402,
+              "mean_steps": 23.92,
+              "all_finite": true
+            }
+          },
+          "MiniGrid-DoorKey-8x8-v0": {
+            "deterministic": {
+              "env_id": "MiniGrid-DoorKey-8x8-v0",
+              "mode": "deterministic",
+              "episodes": 50,
+              "wins": 5,
+              "success_rate": 0.1,
+              "mean_return": 0.0972,
+              "mean_steps": 578.02,
+              "all_finite": true
+            },
+            "sampled": {
+              "env_id": "MiniGrid-DoorKey-8x8-v0",
+              "mode": "sampled",
+              "episodes": 50,
+              "wins": 26,
+              "success_rate": 0.52,
+              "mean_return": 0.4654,
+              "mean_steps": 346.02,
+              "all_finite": true
+            }
+          },
+          "MiniGrid-Unlock-v0": {
+            "deterministic": {
+              "env_id": "MiniGrid-Unlock-v0",
+              "mode": "deterministic",
+              "episodes": 50,
+              "wins": 0,
+              "success_rate": 0.0,
+              "mean_return": 0.0,
+              "mean_steps": 288.0,
+              "all_finite": true
+            },
+            "sampled": {
+              "env_id": "MiniGrid-Unlock-v0",
+              "mode": "sampled",
+              "episodes": 50,
+              "wins": 8,
+              "success_rate": 0.16,
+              "mean_return": 0.1341,
+              "mean_steps": 250.22,
+              "all_finite": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "doom_agent_reset_probe": {
+    "agent_class": "submission.agent.DoomAgent",
+    "device": "cpu",
+    "weights_file_present": false,
+    "action_shape": [
+      9
+    ],
+    "action_dtype": "int8",
+    "hidden_shape": [
+      128
+    ],
+    "hidden_cleared_on_reset": true,
+    "hidden_all_finite": true,
+    "history_vs_reset_hidden_max_diff": 0.176795,
+    "history_isolated_by_reset": true,
+    "deterministic_replay_after_reset": true,
+    "replay_hidden_max_diff": 0.0,
+    "submission_file_count": 7,
+    "submission_unmodified": true
+  }
+}

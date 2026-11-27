@@ -1,0 +1,318 @@
+{
+  "verification_agent": "Agent 5 (Technical Verification)",
+  "status": "PASSED",
+  "repo": {
+    "path": "C:\\Users\\Admin\\DevForge\\MNEMOS",
+    "branch": "integration/external-research",
+    "head_commit": "87f2b7fa33ffadd52b080da2d426b7e2f851654e",
+    "head_short": "87f2b7f",
+    "official_and_submission_diff_count": 0,
+    "official_and_submission_untracked_count": 0,
+    "submission_weights_contents": [
+      ".gitkeep"
+    ],
+    "training_ppo_unstaged_diff_lines": 0,
+    "training_ppo_staged_diff_vs_head": "1 file changed, 67 insertions(+), 8 deletions(-) (prior stabilization diff; 0 external-research imports/tokens)"
+  },
+  "peer_and_external_checkouts": {
+    "all_present_matched": true,
+    "repos": {
+      "mnemos": {
+        "path": "C:\\Users\\Admin\\DevForge\\MNEMOS",
+        "expected_sha": "87f2b7fa33ffadd52b080da2d426b7e2f851654e",
+        "actual_sha": "87f2b7fa33ffadd52b080da2d426b7e2f851654e",
+        "matched": true
+      },
+      "keystone_doom": {
+        "path": "C:\\Users\\Admin\\DevForge\\KEYSTONE-DOOM",
+        "expected_sha": "f6465bad5dc9d6991a926b82dcb1b3724866415f",
+        "actual_sha": "f6465bad5dc9d6991a926b82dcb1b3724866415f",
+        "matched": true,
+        "git_status_clean": true
+      },
+      "cleanrl": {
+        "path": "C:\\Users\\Admin\\DevForge\\_external_repos\\cleanrl",
+        "expected_sha": "fe8d8a03c41a7ef5b523e2e354bd01c363e786bb",
+        "actual_sha": "fe8d8a03c41a7ef5b523e2e354bd01c363e786bb",
+        "matched": true,
+        "git_status_clean": true
+      },
+      "miniworld": {
+        "path": "C:\\Users\\Admin\\DevForge\\_external_repos\\Miniworld",
+        "expected_sha": "c660156dd73994e55ad81a4e2925582399446aba",
+        "actual_sha": "c660156dd73994e55ad81a4e2925582399446aba",
+        "matched": true,
+        "git_status_clean": true
+      },
+      "minigrid": {
+        "path": "C:\\Users\\Admin\\DevForge\\_external_repos\\Minigrid",
+        "expected_sha": "9b3916d7f6e32a6e6255a25894783ed5e18c43c7",
+        "actual_sha": "9b3916d7f6e32a6e6255a25894783ed5e18c43c7",
+        "matched": true,
+        "git_status_clean": true
+      }
+    }
+  },
+  "dependency_parity_and_isolation": {
+    "uv_lock_check": {
+      "command": "uv lock --check",
+      "exit_code": 0,
+      "output": "Resolved 15 packages in 2ms"
+    },
+    "mnemos_venv_installed_count": 23,
+    "mnemos_venv_optional_research_packages_absent": {
+      "miniworld": true,
+      "minigrid": true,
+      "pyglet": true
+    },
+    "ext_research_venv": {
+      "python_exe": "C:\\Users\\Admin\\DevForge\\_ext_research_venv\\Scripts\\python.exe",
+      "include_system_site_packages": false,
+      "venv_packages": {
+        "cloudpickle": "3.1.3",
+        "farama-notifications": "0.0.6",
+        "gymnasium": "1.4.0",
+        "minigrid": "3.2.0",
+        "miniworld": "2.1.0",
+        "numpy": "2.5.5",
+        "pygame-ce": "2.5.8",
+        "pyglet": "1.5.31",
+        "typing-extensions": "4.16.0"
+      },
+      "runtime_torch_version": "2.11.0+cu128",
+      "runtime_cuda_available": true
+    },
+    "submission_requirements": {
+      "exists": true,
+      "entries": [],
+      "errors": []
+    }
+  },
+  "pytest_runs": {
+    "mnemos_venv_cuda_enabled": {
+      "command": "uv run --no-sync pytest tests/test_keystone_mnemos_integration.py tests/test_training_foundation.py tests/test_submission_foundation.py tests/test_stabilization_audit.py tests/test_external_cleanrl.py tests/test_external_integration_consolidated.py -v",
+      "exit_code": 0,
+      "collected": 46,
+      "passed": 46,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 28.16
+    },
+    "mnemos_venv_powershell_empty_cuda_env": {
+      "command": "$env:CUDA_VISIBLE_DEVICES=\"\"; uv run --no-sync pytest tests/test_keystone_mnemos_integration.py tests/test_training_foundation.py tests/test_submission_foundation.py tests/test_stabilization_audit.py tests/test_external_cleanrl.py tests/test_external_integration_consolidated.py -v",
+      "exit_code": 0,
+      "collected": 46,
+      "passed": 46,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 28.48,
+      "note": "In PowerShell, $env:CUDA_VISIBLE_DEVICES=\"\" unsets the variable, leaving CUDA visible."
+    },
+    "mnemos_venv_cuda_hidden_cpu_only": {
+      "command": "$env:CUDA_VISIBLE_DEVICES=\"-1\"; uv run --no-sync pytest tests/test_keystone_mnemos_integration.py tests/test_training_foundation.py tests/test_submission_foundation.py tests/test_stabilization_audit.py tests/test_external_cleanrl.py tests/test_external_integration_consolidated.py -v",
+      "exit_code": 0,
+      "collected": 46,
+      "passed": 42,
+      "failed": 0,
+      "skipped": 4,
+      "duration_seconds": 27.96,
+      "skipped_tests": [
+        "tests/test_training_foundation.py::test_non_combat_toy_env_smoke_with_agent[cuda]",
+        "tests/test_submission_foundation.py::test_agent_lifecycle_and_reset_determinism[cuda]",
+        "tests/test_submission_foundation.py::test_cpu_cuda_numerical_consistency",
+        "tests/test_submission_foundation.py::test_inference_latency_and_memory_within_budget[cuda]"
+      ]
+    },
+    "mnemos_venv_optional_env_graceful_skips": {
+      "command": "uv run --no-sync pytest tests/test_external_miniworld.py tests/test_external_minigrid.py -v",
+      "exit_code": 1,
+      "collected": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 2,
+      "duration_seconds": 2.07,
+      "summary_line": "2 skipped in 2.07s"
+    },
+    "ext_research_venv_suite": {
+      "command": "C:\\Users\\Admin\\DevForge\\_ext_research_venv\\Scripts\\python.exe -m pytest tests/test_external_miniworld.py tests/test_external_minigrid.py tests/test_external_cleanrl.py tests/test_external_integration_consolidated.py -v",
+      "exit_code": 0,
+      "collected": 26,
+      "passed": 26,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 34.43
+    }
+  },
+  "checkpoints_and_integrity": {
+    "check_checkpoints_under_experiments": {
+      "passed": true,
+      "checked": 53,
+      "failed": []
+    },
+    "external_research_checkpoints": {
+      "training/experiments/external_research/minigrid/gru_doorkey.pt": {
+        "file_bytes": 509813,
+        "parameter_count": 126184,
+        "has_optimizer": false,
+        "sidecar_present": true,
+        "sha256": "0f12045c743404310960e24f4c737688fa9391e3362f4a18a48372dea2301678",
+        "git_check_attr_filter": "lfs"
+      },
+      "training/experiments/external_research/minigrid/gru_memory.pt": {
+        "file_bytes": 509797,
+        "parameter_count": 126184,
+        "has_optimizer": false,
+        "sidecar_present": true,
+        "sha256": "6f01deb1b785d2330878153364400881c7019c8fb7c377ddd87401672390e116",
+        "git_check_attr_filter": "lfs"
+      },
+      "training/experiments/external_research/minigrid/mlp_baseline.pt": {
+        "file_bytes": 510021,
+        "parameter_count": 126217,
+        "has_optimizer": false,
+        "sidecar_present": true,
+        "sha256": "322d639e2c341a7e02e8b46efe0609e2f374e987a497140346d5c6a2281334e9",
+        "git_check_attr_filter": "lfs"
+      },
+      "training/experiments/external_research/minigrid/mlp_doorkey.pt": {
+        "file_bytes": 510005,
+        "parameter_count": 126217,
+        "has_optimizer": false,
+        "sidecar_present": true,
+        "sha256": "86dd0dec19890068114220d92e6d7f60ac79e790ecf55df975a04fefc2f41b88",
+        "git_check_attr_filter": "lfs"
+      },
+      "training/experiments/external_research/miniworld/miniworld_baseline.pt": {
+        "file_bytes": 795325,
+        "parameter_count": 196996,
+        "has_optimizer": false,
+        "sidecar_present": true,
+        "sha256": "8676d03d627a00e345b8c8fa31c8a6595e6693d8c72531f4aae042cbbbac755d",
+        "git_check_attr_filter": "lfs"
+      },
+      "training/experiments/external_research/miniworld/miniworld_trained.pt": {
+        "file_bytes": 2387009,
+        "parameter_count": 196996,
+        "has_optimizer": true,
+        "sidecar_present": true,
+        "sha256": "abfc730509363217fe2cc2f8cb15005121bcd66fc9884cf4e2b12ebf3c6ad0ca",
+        "git_check_attr_filter": "lfs"
+      }
+    },
+    "spatial_research_20261127_032237": {
+      "exists": true,
+      "files": [
+        "experiment_meta.json",
+        "hardware_log.csv",
+        "training_log.csv"
+      ],
+      "pt_count": 0
+    }
+  },
+  "release_and_license_audits": {
+    "run_release_checks": {
+      "passed": true,
+      "submission_boundaries": {
+        "passed": true,
+        "errors": [],
+        "external_imports": [
+          "numpy",
+          "torch"
+        ]
+      },
+      "git_lfs_and_size": {
+        "passed": true,
+        "tracked_files": 151,
+        "tracked_bytes": 25369003,
+        "lfs_tracked_count": 6,
+        "untracked_weight_blobs": [],
+        "lfs_pointers": [],
+        "ignored_submission_files": [],
+        "errors": []
+      },
+      "checkpoints_default_dir": {
+        "passed": true,
+        "checked": 0,
+        "failed": []
+      }
+    },
+    "git_check_attr_filter": {
+      "model.pt": "lfs",
+      "model.pth": "lfs",
+      "model.pth.tar": "lfs",
+      "model.tar": "lfs"
+    },
+    "audit_environment": {
+      "offline": true,
+      "installed_count": 23,
+      "missing_from_docker_lock": [],
+      "copyleft_flagged": [],
+      "submission_requirements_errors": [],
+      "unverified_local_packages": [
+        "doom-env (1.0.0.dev0, UNKNOWN)"
+      ]
+    },
+    "audit_external_attributions": {
+      "offline": true,
+      "source_count": 5,
+      "copyleft_flagged": [],
+      "artifact_pin_checks": {
+        "cleanrl_audit_pin_matches": true,
+        "minigrid_results_pin_matches": true,
+        "third_party_licenses_present": true,
+        "third_party_licenses_pins_recorded": true
+      }
+    },
+    "cross_check_cleanrl_diagnostics_on_results": {
+      "all_checks_passed": true,
+      "cleanrl_commit_matches": true,
+      "cleanrl_rejected_documented_count": 14,
+      "external_checkpoints_verified": 6,
+      "miniworld_train_updates_observed": 64,
+      "miniworld_bootstrap_ci_exact_parity": true,
+      "miniworld_checkpoints_sha256_match": true,
+      "minigrid_provenance_commit_matches": true,
+      "minigrid_checkpoints_sha256_and_commit_match": true
+    }
+  },
+  "official_validator": {
+    "command": "uv run --no-sync python validate.py --device cuda",
+    "exit_code": 0,
+    "contract_version": "1.0.0-draft",
+    "status": "PASSED",
+    "warning_count": 2,
+    "warnings": [
+      "CPU limit: could not pin the agent to 1 CPU here; evaluation gives it one CPU, so timings may look better than they will be",
+      "Peak RAM: could not be measured here (needs Linux /proc); the limit is 8192 MB"
+    ],
+    "tracked_repo_size_display": "24.2 MB of 1.0 GB",
+    "requirements_status": "no extra packages",
+    "agent_interface": "__init__, reset, act",
+    "init_seconds": 2.3,
+    "init_limit_seconds": 60,
+    "episode": {
+      "map": "two_rooms.wad:MAP01",
+      "steps": 525,
+      "termination": "tick cap",
+      "agent_time_seconds": 1.7,
+      "agent_budget_seconds": 21.0,
+      "wall_clock_seconds": 7.9
+    },
+    "step_latency_ms": {
+      "first": 121.0,
+      "p50": 3.0,
+      "p99": 5.7,
+      "max": 121.0
+    },
+    "peak_gpu_memory_delta_mb": 177,
+    "peak_gpu_memory_limit_mb": 2048
+  },
+  "documentation_accuracy_notes": [
+    "All 5 pinned 40-char commit SHAs, all 6 external checkpoint SHA-256 digests and byte sizes, CleanRL diagnostics, MiniWorld benchmark metrics, and MiniGrid benchmark metrics in EXTERNAL_RESEARCH_REPORT.md and THIRD_PARTY_LICENSES.md match live verification outputs.",
+    "Pre-sprint documents (THIRD_PARTY_LICENSES.md, INTEGRATION_REPORT.md, COMPONENT_COMPARISON.md, MERGED_ARCHITECTURE_OVERVIEW.md) reference earlier branch name integration/keystone-mnemos (and INTEGRATION_REPORT.md reflects the earlier 47-checkpoint / 17.7 MB / 96-file milestone prior to adding external_research artifacts on branch integration/external-research).",
+    "EXTERNAL_RESEARCH_REPORT.md states training/ppo.py has zero modifications; training/ppo.py carries staged changes vs HEAD 87f2b7f (+67/-8) from the prior stabilization phase and 0 unstaged changes or external-research tokens.",
+    "EXTERNAL_RESEARCH_REPORT.md Section 3 notes 0 hardware warnings (matching hardware.warnings=[]), while compatibility.warnings records 1 Gymnasium UserWarning on MiniWorld-TMazeLeft-v0 about shared info objects.",
+    "EXTERNAL_RESEARCH_REPORT.md Section 7 references PowerShell $env:CUDA_VISIBLE_DEVICES=\"\" and runner summary; in PowerShell, assigning \"\" unsets the variable rather than hiding CUDA (setting \"-1\" hides CUDA and yields 42 passed, 4 skipped).",
+    "Untracked local workspace archives (training.zip 84,263,674 B; handoff.zip 521,961 B) exist outside Git tracking; tracked repo size is 25,369,003 B (24.2 MB <= 1.0 GB) with zero external large binary checkpoints committed into MNEMOS."
+  ]
+}

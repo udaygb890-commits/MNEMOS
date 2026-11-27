@@ -1,0 +1,144 @@
+{
+  "audit_schema_version": 1,
+  "upstream_repo": "cleanrl",
+  "upstream_url": "https://github.com/vwxyzjn/cleanrl",
+  "local_mirror_path": "C:\\Users\\Admin\\DevForge\\_external_repos\\cleanrl",
+  "commit_sha": "fe8d8a03c41a7ef5b523e2e354bd01c363e786bb",
+  "commit_short": "fe8d8a0",
+  "commit_summary": "fe8d8a0 docs: fix PPO title, variable typo, baselines URL, and PQN doc URL (#549)",
+  "mnemos_runtime": {
+    "python": "3.13.18",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.5.5",
+    "gymnasium": "1.4.0",
+    "execution_guard": "CPU-only (CUDA_VISIBLE_DEVICES='')"
+  },
+  "pyproject_audit": {
+    "name": "cleanrl",
+    "version": "2.0.0b1",
+    "requires_python": ">=3.8,<3.11",
+    "declared_license": "MIT",
+    "incompatible_with_mnemos": [
+      "requires-python = '>=3.8,<3.11' conflicts with MNEMOS '>=3.13'",
+      "torch==2.4.1 conflicts with MNEMOS torch 2.11.0+cu128",
+      "gym==0.23.1 and gymnasium==0.29.1 conflict with MNEMOS gymnasium>=1.0 (1.4.0)",
+      "core dependencies require tyro, wandb, tensorboard, huggingface-hub, rich<12.0, moviepy, pygame"
+    ]
+  },
+  "license_audit": {
+    "primary_license": "MIT License (Copyright (c) 2019 CleanRL developers, LICENSE lines 1-21)",
+    "automated_scanner_classification": "NOASSERTION (aggregate LICENSE file concatenates multiple upstream licenses across lines 24-316)",
+    "appended_third_party_blocks": [
+      {
+        "lines": "26-45",
+        "files": ["cleanrl/ppo_procgen.py", "cleanrl/ppg_procgen.py"],
+        "upstream": "AIcrowd/neurips2020-procgen-starter-kit",
+        "license": "Apache-2.0 (unfilled template Copyright [yyyy] [name of copyright owner])",
+        "used_in_mnemos": false
+      },
+      {
+        "lines": "48-71",
+        "files": ["cleanrl/ddpg_continuous_action.py", "cleanrl/td3_continuous_action.py"],
+        "upstream": "sfujim/TD3",
+        "license": "MIT (Copyright (c) 2020 Scott Fujimoto)",
+        "used_in_mnemos": false
+      },
+      {
+        "lines": "74-217",
+        "files": ["cleanrl/sac_continuous_action.py"],
+        "upstream": ["haarnoja/sac", "openai/spinningup", "DLR-RM/stable-baselines3", "denisyarats/pytorch_sac", "pranz24/pytorch-soft-actor-critic"],
+        "license": "BSD-2-Clause (UC Regents) + MIT (OpenAI, Antonin Raffin, Denis Yarats, Pranjal Tandon)",
+        "used_in_mnemos": false
+      },
+      {
+        "lines": "221-268",
+        "files": ["CONTRIBUTING.md"],
+        "upstream": ["entity-neural-network/incubator", "Stable-Baselines-Team/stable-baselines3-contrib"],
+        "license": "MIT (2021 Entity Neural Network developers, 2020 Stable-Baselines Team)",
+        "used_in_mnemos": false
+      },
+      {
+        "lines": "272-293",
+        "files": ["cleanrl/ppo_continuous_action_isaacgym.py"],
+        "upstream": "NVIDIA CORPORATION & AFFILIATES",
+        "license": "MIT (SPDX-License-Identifier: MIT, Copyright (c) 2022 NVIDIA)",
+        "used_in_mnemos": false
+      },
+      {
+        "lines": "297-316",
+        "files": ["cleanrl/qdagger_dqn_atari_impalacnn.py", "cleanrl/qdagger_dqn_atari_jax_impalacnn.py"],
+        "upstream": "google-research/reincarnating_rl",
+        "license": "Apache-2.0 (unfilled template Copyright [yyyy] [name of copyright owner])",
+        "used_in_mnemos": false
+      }
+    ],
+    "cleanrl_utils_headers": [
+      "cleanrl_utils/atari_wrappers.py (MIT, adapted from DLR-RM/stable-baselines3)",
+      "cleanrl_utils/buffers.py (MIT, adapted from DLR-RM/stable-baselines3)"
+    ],
+    "mnemos_adaptation_status": "MIT-only pattern adaptation from cleanrl/ppo.py, cleanrl/ppo_atari_lstm.py, cleanrl/ppo_continuous_action.py, and cleanrl/ppo_rnd_envpool.py; zero Apache-2.0 or BSD-2-Clause files adapted."
+  },
+  "inspected_files": [
+    "LICENSE",
+    "pyproject.toml",
+    "cleanrl/ppo.py",
+    "cleanrl/ppo_atari_lstm.py",
+    "cleanrl/ppo_atari_envpool.py",
+    "cleanrl/ppo_continuous_action.py",
+    "cleanrl/ppo_rnd_envpool.py",
+    "cleanrl_utils/atari_wrappers.py",
+    "cleanrl_utils/buffers.py",
+    "cleanrl_utils/evals/ppo_eval.py",
+    "cleanrl_utils/add_header.py",
+    "cleanrl_utils/benchmark.py",
+    "cleanrl_utils/docker_build.py",
+    "cleanrl_utils/docker_queue.py",
+    "cleanrl_utils/enjoy.py",
+    "cleanrl_utils/huggingface.py",
+    "cleanrl_utils/paper_plot.py",
+    "cleanrl_utils/plot.py",
+    "cleanrl_utils/plot_individual.py",
+    "cleanrl_utils/reproduce.py",
+    "cleanrl_utils/resume.py",
+    "cleanrl_utils/submit_exp.py",
+    "cleanrl_utils/tuner.py"
+  ],
+  "rejected_components": {
+    "tyro": "Replaced by pure-stdlib frozen dataclass ClippedExperimentSpec + strict JSON validator.",
+    "wandb": "Rejected online experiment tracking; MNEMOS enforces offline logging/artifacts.",
+    "tensorboard": "Rejected SummaryWriter dependency; MNEMOS uses CSV/JSONL offline logging.",
+    "envpool": "Rejected C++ Atari/Gym envpool>=0.6.4,<0.7 binding incompatible with ViZDoom & Python 3.13.",
+    "python_lt_3_11_cap": "Rejected requires-python >=3.8,<3.11 constraint; MNEMOS targets Python >=3.13.",
+    "gym_0_23_pin": "Rejected legacy gym==0.23.1 and gymnasium==0.29.1 pins; MNEMOS uses gymnasium>=1.0.",
+    "atari_wrappers_and_framestack": "Rejected Atari NoopReset/FireReset/EpisodicLife/MaxAndSkip/ClipReward/GrayScale/FrameStack wrappers and cv2 dependency.",
+    "atari_cnn_lstm_categorical_agent": "Rejected 84x84 grayscale Conv2d+LSTM+Categorical architecture; MNEMOS uses DoomPolicyNetwork (1041-dim sensor MLP + GRUCell + MultiBinary(9) Bernoulli).",
+    "cleanrl_utils_cli_cloud_tools": "Rejected reproduce/resume/submit_exp (uses removed distutils.util.strtobool + boto3 + requests), docker_build/queue, optuna tuner, huggingface_hub, and matplotlib/seaborn wandb plotters.",
+    "unsafe_torch_load_eval": "Rejected cleanrl_utils/evals/ppo_eval.py raw torch.load without weights_only=True; MNEMOS utilities enforce weights_only=True and SHA-256 checkpoint metadata compatibility."
+  },
+  "implemented_module": "training/external/cleanrl_utils.py",
+  "implemented_symbols": [
+    "CLEANRL_COMMIT_SHA",
+    "CLEANRL_COMMIT_SHORT",
+    "REJECTED_CLEANRL_COMPONENTS",
+    "orthogonal_init",
+    "init_actor_critic_heads",
+    "explained_variance",
+    "RunningMeanStd",
+    "NormalizeRewardRMS",
+    "compute_ppo_diagnostics",
+    "ClippedExperimentSpec",
+    "SeedBundle",
+    "reproducible_seed_bundle"
+  ],
+  "mnemos_isolation": {
+    "training_ppo_untouched": true,
+    "training_external_init_absent": true,
+    "submission_untouched": true,
+    "official_files_untouched": true,
+    "exclusive_files_written": [
+      "training/external/cleanrl_utils.py",
+      "tests/test_external_cleanrl.py",
+      "training/experiments/external_research/cleanrl/cleanrl_audit.json"
+    ]
+  }
+}

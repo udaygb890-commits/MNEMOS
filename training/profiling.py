@@ -90,3 +90,75 @@ def reset_gpu_stats() -> None:
     if torch.cuda.is_available() and torch.cuda.is_initialized():
         torch.cuda.reset_peak_memory_stats()
         torch.cuda.empty_cache()
+
+
+def summarize_latencies(latencies_ms: list[float]) -> dict[str, float]:
+    """Compute min/mean/p50/p95/p99/max summary statistics from millisecond samples."""
+    if not latencies_ms:
+        raise ValueError("latencies_ms must be non-empty")
+    ordered = sorted(float(x) for x in latencies_ms)
+    n = len(ordered)
+
+    def _pct(q: float) -> float:
+        idx = min(n - 1, max(0, int(round(q * (n - 1)))))
+        return ordered[idx]
+
+    return {
+        "count": float(n),
+        "min_ms": ordered[0],
+        "mean_ms": sum(ordered) / n,
+        "p50_ms": _pct(0.50),
+        "p95_ms": _pct(0.95),
+        "p99_ms": _pct(0.99),
+        "max_ms": ordered[-1],
+    }
+
+
+def profile_agent_loop(
+    agent,
+    observations: list[dict],
+    *,
+    budget_ms: float = 40.0,
+    pin_single_thread: bool = True,
+) -> dict:
+    """Profile an inference agent across *observations* (observation-only, no weights mutated)."""
+    if not observations:
+        raise ValueError("observations must be non-empty")
+    import numpy as np
+
+    prev_threads = torch.get_num_threads()
+    if pin_single_thread:
+        torch.set_num_threads(1)
+    try:
+        agent.reset()
+        latencies_ms: list[float] = []
+        prev_action = None
+        repeated = 0
+        valid_actions = True
+        sync = torch.cuda.is_available() and torch.cuda.is_initialized()
+
+        for obs in observations:
+            t0 = time.perf_counter()
+            act = agent.act(obs)
+            if sync:
+                torch.cuda.synchronize()
+            latencies_ms.append((time.perf_counter() - t0) * 1000.0)
+            arr = np.asarray(act)
+            if arr.shape != (9,) or not np.all((arr == 0) | (arr == 1)):
+                valid_actions = False
+            if prev_action is not None and np.array_equal(arr, prev_action):
+                repeated += 1
+            prev_action = arr.copy()
+
+        stats = summarize_latencies(latencies_ms)
+        stuck_rate = repeated / max(1, len(observations) - 1) if len(observations) > 1 else 0.0
+        return {
+            **stats,
+            "stuck_rate": float(stuck_rate),
+            "valid_actions": bool(valid_actions),
+            "budget_ms": float(budget_ms),
+            "within_budget": bool(stats["mean_ms"] <= budget_ms and stats["p95_ms"] <= budget_ms),
+        }
+    finally:
+        if pin_single_thread:
+            torch.set_num_threads(prev_threads)
